@@ -17,6 +17,7 @@
 <style>
 :root{color-scheme:light dark;--red:light-dark(#d42a1c,#8f1a10);--bg:light-dark(#fff,#1b0806);--ink:light-dark(#190a08,#fdeeea);--soft:light-dark(#6b4c47,#d0aea8);--line:light-dark(#ead7d3,#46201b);--sun:#ffd21f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 "Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.n,.tile{font-family:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;font-weight:400}
@@ -88,6 +89,8 @@ section+section{border-top:1px solid var(--line)}
 .quiet{padding-block:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--soft)}summary::-webkit-details-marker{display:none}summary::before{content:"+";font-size:22px;line-height:1;width:16px}details[open] summary::before{content:"–"}summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}details[open] #none{padding:12px 0 24px}
 footer{background:var(--red);color:#fff}
 html:has(dialog[open]){overflow:hidden}
+a,button,summary{transition:opacity .12s}a:active,button:active,summary:active{opacity:.7}
+#inner{outline:none}
 #card{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 48px #0009}
 #card::backdrop{background:#1b0806c7}
 #card[open]{animation:up .18s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}
@@ -116,7 +119,7 @@ html:has(dialog[open]){overflow:hidden}
 <section class="band quiet"><details><summary id="quiet">Shows with no news</summary><div id="none"></div></details></section>
 </main>
 <footer class="band"><p id="foot"></p><p id="credit">Episode dates are checked with <a href="https://anilist.co" target="_blank" rel="noopener" style="color:inherit">AniList</a> and <a href="https://www.tvmaze.com" target="_blank" rel="noopener" style="color:inherit">TVmaze</a>. Covers: <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. Streaming in Germany: JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
-<dialog id="card" aria-labelledby="cardh"><button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div id="inner"></div></dialog>
+<dialog id="card" aria-labelledby="cardh"><button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div id="inner" tabindex="-1" autofocus></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -204,6 +207,7 @@ document.addEventListener('click',e=>{
   e.preventDefault();open(decodeURIComponent(a.hash.slice(6)),true);
 });
 $('shut').addEventListener('click',shut);
+document.addEventListener('touchstart',()=>{},{passive:true});   // Safari shows :active only with this
 card.addEventListener('cancel',e=>{e.preventDefault();shut()});
 card.addEventListener('click',e=>{if(e.target===card)shut()});
 card.addEventListener('close',()=>{if(location.hash.startsWith('#show-')){if(pushed)history.back();else home()}});
