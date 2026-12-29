@@ -1,0 +1,32 @@
+name: Daily date check
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 3:17 in German winter, 4:17 in summer
+  workflow_dispatch:
+  push:   # also right after the script itself was changed
+    branches: [main]
+    paths: [update.py, .github/workflows/daily.yml]
+permissions:
+  contents: write   # save data.json
+  pages: write      # rebuild the page
+concurrency: daily
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: python3 update.py > report.txt; code=$?; cat report.txt; exit $code
+      - name: Save if something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data.json seen.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Daily date check" -m "$(cat report.txt)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
