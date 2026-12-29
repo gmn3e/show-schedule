@@ -55,6 +55,7 @@
   {
    "id": "guy",
    "title": "The Guy She Was Interested In Wasn't a Guy at All",
+   "short": "The Guy She Was Interested In",
    "cover": "guy.jpg",
    "status": "dated",
    "where": "Crunchyroll",
@@ -126,6 +127,7 @@
   {
    "id": "mashle",
    "title": "Mashle: Magic and Muscles",
+   "short": "Mashle",
    "cover": "mashle.jpg",
    "status": "dated",
    "where": "Crunchyroll",
@@ -254,6 +256,7 @@
   {
    "id": "knight",
    "title": "A Knight of the Seven Kingdoms",
+   "short": "Knight of the Seven Kingdoms",
    "cover": "knight.jpg",
    "status": "dated",
    "where": "HBO Max",
