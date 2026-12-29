@@ -45,9 +45,16 @@ def find(show):
     movie = show["id"].endswith("-movie")
     kind, name = ("movie", "title") if movie else ("tv", "name")
     title = re.sub(r" movie$", "", show["title"]) if movie else show["title"]
-    hits = [h for h in tmdb("search/" + kind, query=title, language="en-US")["results"]
-            if plain(title) in (plain(h.get(name)), plain(h.get("original_" + name)))]
-    return f"{kind}/{hits[0]['id']}" if len(hits) == 1 else None
+    want, got = plain(title), tmdb("search/" + kind, query=title, language="en-US")["results"]
+    names = lambda h: (plain(h.get(name)), plain(h.get("original_" + name)))
+    hits = [h for h in got if want in names(h)] or [h for h in got if any(n.startswith(want + " ") for n in names(h))]
+    if len(hits) > 1:   # several of that name: the anime, if there is just one, else the one that is far better known
+        anime = [h for h in hits if h.get("original_language") == "ja" and 16 in h.get("genre_ids", [])]
+        hits = anime if anime else hits
+        hits.sort(key=lambda h: -h.get("vote_count", 0))
+        if len(hits) > 1 and hits[0].get("vote_count", 0) < 5 * max(hits[1].get("vote_count", 0), 1):
+            return None
+    return f"{kind}/{hits[0]['id']}" if hits else None
 
 def poster(ref):
     """The best English poster (these carry the name of the show), 2:3 and at least 1000 wide."""

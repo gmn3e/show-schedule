@@ -245,6 +245,8 @@ def with_tmdb(data, new, today, notes):
                         raise RuntimeError(str(e)) from None
                     if ref:
                         refs[show["id"]] = ref
+                        t = tmdb(ref)
+                        notes.append(f"{show['title']}: is {ref} on TMDB ({t.get('name')}, {(t.get('first_air_date') or '')[:4]})")
                 if ref:
                     first_date(show, ref, today, notes)
                 else:
