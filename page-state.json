@@ -616,5 +616,12 @@
   "next": "Season 3, in production",
   "where": "",
   "dates": {}
+ },
+ "wildwood": {
+  "status": "window",
+  "window": "N/A",
+  "next": "Movie, on streaming",
+  "where": "",
+  "dates": {}
  }
 }

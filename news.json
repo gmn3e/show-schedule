@@ -2,6 +2,13 @@
  "items": [
   {
    "on": "2026-12-29",
+   "id": "wildwood",
+   "title": "Wildwood",
+   "tag": "Added",
+   "text": "Now on the list: In cinemas, not on streaming yet"
+  },
+  {
+   "on": "2026-12-29",
    "id": "severance",
    "title": "Severance",
    "tag": "Added",
