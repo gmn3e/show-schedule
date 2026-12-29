@@ -869,6 +869,26 @@
    "tmdb": "movie/791523",
    "movie": "movie/791523",
    "about": "A flock of crows carries off Prue's baby brother into the Impassable Wilderness, a forest at the edge of Portland. With her classmate Curtis she goes after him and finds a magical world at war. Stop-motion by LAIKA, the studio behind Coraline."
+  },
+  {
+   "id": "spiderverse",
+   "title": "Spider-Man: Beyond the Spider-Verse",
+   "short": "Beyond the Spider-Verse",
+   "cover": null,
+   "status": "dated",
+   "next": "Movie",
+   "source": "https://www.serienjunkies.de/news/film/spider-man-beyond-the-spider-verse-trailer-kinostart-94626008.html",
+   "where": "German cinemas",
+   "dates": [
+    {
+     "date": "2027-06-17",
+     "label": "Movie",
+     "time": null
+    }
+   ],
+   "tmdb": "movie/911916",
+   "movie": "movie/911916",
+   "about": "Miles Morales is on the run from nearly every other Spider-Person in the multiverse, and he has to get home to protect his family. Gwen and a few loyal friends are looking for him. The finale of the animated trilogy, picking up right at the cliffhanger of the second movie."
   }
  ]
 }
