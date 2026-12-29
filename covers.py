@@ -1,0 +1,106 @@
+"""Finds missing covers for the show schedule on TMDB. The key comes from the repository secret TMDB_KEY.
+
+python3 covers.py                      every show in data.json with no cover gets an English poster
+SHOW="Silo" ADDRESS="https://image.tmdb.org/t/p/original/....jpg" python3 covers.py
+                                       replaces the cover of one show with the poster at that address
+A show can hold "tmdb": "tv/125988" or "movie/123". Without it, only an exact match of the title counts.
+"""
+import io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from PIL import Image, ImageOps
+
+SIZE = (720, 1080)
+ADDRESS = re.compile(r"https://image\.tmdb\.org/t/p/(?:original|w\d+)/([A-Za-z0-9]+\.(?:jpg|jpeg|png))")
+
+def fetch(url, headers=None):
+    where = urllib.parse.urlparse(url)
+    for wait in (2, 10, 0):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers or {}), timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 404):
+                raise SystemExit(f"{where.netloc}{where.path} answered {e.code}" + (": is the TMDB_KEY secret right?" if e.code == 401 else "")) from None
+        except OSError:
+            pass
+        time.sleep(wait)
+    raise SystemExit(f"No answer from {where.netloc}")   # never the full address: it holds the key
+
+def tmdb(path, **query):
+    key = os.environ.get("TMDB_KEY", "").strip()
+    if not key:
+        raise SystemExit("The secret TMDB_KEY is missing.")
+    head = {"Accept": "application/json"}
+    if key.startswith("eyJ"):
+        head["Authorization"] = "Bearer " + key
+    else:
+        query["api_key"] = key
+    return json.loads(fetch(f"https://api.themoviedb.org/3/{path}?" + urllib.parse.urlencode(query), head))
+
+def plain(s):
+    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("'", "")).strip()
+
+def find(show):
+    """tv/<id> or movie/<id>, or None"""
+    if re.fullmatch(r"(tv|movie)/\d+", show.get("tmdb") or ""):
+        return show["tmdb"]
+    movie = show["id"].endswith("-movie")
+    kind, name = ("movie", "title") if movie else ("tv", "name")
+    title = re.sub(r" movie$", "", show["title"]) if movie else show["title"]
+    hits = [h for h in tmdb("search/" + kind, query=title, language="en-US")["results"]
+            if plain(title) in (plain(h.get(name)), plain(h.get("original_" + name)))]
+    return f"{kind}/{hits[0]['id']}" if len(hits) == 1 else None
+
+def poster(ref):
+    """The best English poster (these carry the name of the show), 2:3 and at least 1000 wide."""
+    got = [p for p in tmdb(ref + "/images", include_image_language="en")["posters"]
+           if p["iso_639_1"] == "en" and p["width"] >= 1000 and abs(p["aspect_ratio"] - 2 / 3) < 0.02]
+    got.sort(key=lambda p: (-p["vote_average"] * min(p["vote_count"], 5), -p["width"]))
+    return "https://image.tmdb.org/t/p/original" + got[0]["file_path"] if got else None
+
+def picture(address):
+    if not ADDRESS.fullmatch(address):
+        raise SystemExit("Only addresses like https://image.tmdb.org/t/p/original/name.jpg work.")
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(fetch(address)))).convert("RGB")
+    if im.width < 500:
+        raise SystemExit(f"That picture is too small ({im.width} x {im.height}).")
+    out = io.BytesIO()   # a new file: nothing of the old one's metadata is kept
+    ImageOps.fit(im, SIZE, Image.LANCZOS).save(out, "JPEG", quality=84, optimize=True, progressive=True)
+    return out.getvalue()
+
+def main():
+    data = json.load(open("data.json", encoding="utf-8"))
+    want, address = os.environ.get("SHOW", "").strip(), os.environ.get("ADDRESS", "").strip()
+    bad = 0
+    if want or address:
+        hits = [s for s in data["shows"] if plain(want) and plain(want) in (plain(s["title"]), plain(s.get("short")), plain(s["id"]))]
+        if len(hits) != 1 or not address:
+            raise SystemExit(f"No show with the name {want!r} on the page." if address else "Give an address too.")
+        jobs = [(hits[0], address)]
+    else:
+        jobs = [(s, None) for s in data["shows"] if not s.get("cover")]
+    done = 0
+    for show, url in jobs:
+        if not re.fullmatch(r"[a-z0-9-]+", show["id"]):
+            raise SystemExit("A show has an id that cannot be a file name.")
+        if not url:
+            ref = find(show)
+            url = ref and poster(ref)
+        if not url:
+            print(f"::warning::{show['title']}: no fitting poster found, please pick one by hand")
+            bad += 1
+            continue
+        with open(f"covers/{show['id']}.jpg", "wb") as f:
+            f.write(picture(url))
+        show["cover"] = show["id"] + ".jpg"
+        done += 1
+        print(f"::notice::{show['title']}: cover from {url}")
+    if done:
+        with open("data.json", "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    if not jobs:   # nothing to do: only see that the key and the search still work
+        url = poster(find({"id": "silo", "title": "Silo", "tmdb": "tv/125988"}))
+        print(f"::notice::No cover is missing. Test: the key works, a poster of {len(picture(url)) // 1024} KB came from {url}")
+
+if __name__ == "__main__":
+    main()

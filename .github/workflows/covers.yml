@@ -1,0 +1,43 @@
+name: Add cover
+on:
+  push:   # a show without a cover was added
+    branches: [main]
+    paths: [data.json, covers.py, .github/workflows/covers.yml]
+  workflow_dispatch:   # the button: swap one cover by hand
+    inputs:
+      show:
+        description: Name of the show, as on the page
+        required: true
+      address:
+        description: Poster address (https://image.tmdb.org/t/p/original/...)
+        required: true
+permissions:
+  contents: write   # save the cover
+  pages: write      # rebuild the page
+concurrency: daily  # never at the same time as the daily date check
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 covers.py
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          SHOW: ${{ inputs.show }}
+          ADDRESS: ${{ inputs.address }}
+      - name: Save if a cover is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data.json covers
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add cover"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
