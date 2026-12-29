@@ -50,7 +50,8 @@
      "label": "Episode 8, finale",
      "time": null
     }
-   ]
+   ],
+   "about": "In a dark take on Japan's Sengoku era, the shinobi Wolf loses his arm and his young master in one night. With a prosthetic arm and the power to come back from death, he sets out to get the boy back. Based on the FromSoftware game."
   },
   {
    "id": "guy",
@@ -122,7 +123,8 @@
      "label": "Episode 12, finale",
      "time": null
     }
-   ]
+   ],
+   "about": "Aya has a crush on the cool, music-loving guy at the local CD shop. What she doesn't know is that he is really Mitsuki, the quiet girl who sits next to her in class. A stylish romance built on shared taste in rock."
   },
   {
    "id": "mashle",
@@ -139,7 +141,8 @@
      "label": "Season 3 premiere",
      "time": null
     }
-   ]
+   ],
+   "about": "In a world where magic decides your worth, Mash has none, only absurd muscles. To protect his quiet life with his grandpa, he enrolls at a magic academy and punches his way through every spell. A deadpan action comedy."
   },
   {
    "id": "spicewolf",
@@ -155,7 +158,8 @@
      "label": "Season 2 premiere",
      "time": null
     }
-   ]
+   ],
+   "about": "Traveling merchant Lawrence finds Holo, a wolf goddess in the shape of a girl, asleep in his cart. She wants to go home to the north, so they travel together, trading, bargaining and teasing each other along the way. A slow, warm romance with real economics."
   },
   {
    "id": "threebody",
@@ -171,7 +175,8 @@
      "label": "Season 2, episodes 1–6",
      "time": null
     }
-   ]
+   ],
+   "about": "Physicists around the world are dying and the laws of science seem to break down. A group of friends in Britain finds out why: something is on its way to Earth, and it traces back to a decision in 1960s China. Based on Liu Cixin's novels."
   },
   {
    "id": "mysteries",
@@ -187,7 +192,8 @@
      "label": "Season 2, episodes 1–2",
      "time": null
     }
-   ]
+   ],
+   "about": "Zhou Mingrui wakes up as Klein Moretti in a Victorian-style world of steam engines, secret societies and tarot. To find a way home, he drinks potions that give power at the risk of madness. A dense, moody fantasy mystery from China."
   },
   {
    "id": "blueeye",
@@ -203,7 +209,8 @@
      "label": "Season 2, episodes 1–6",
      "time": null
     }
-   ]
+   ],
+   "about": "In Edo-period Japan, Mizu hides both her blue eyes and the fact that she is a woman. She hunts the four white men who could be her father, one sword fight at a time. A brutal and beautifully animated revenge story."
   },
   {
    "id": "cse",
@@ -219,7 +226,8 @@
      "label": "Season 2 premiere",
      "time": null
     }
-   ]
+   ],
+   "about": "Two former classmates learn about a mushroom that may cure nearly everything. Big pharma and the government would rather nobody else did. A strange, funny and paranoid conspiracy thriller for adults."
   },
   {
    "id": "onepiece",
@@ -235,7 +243,8 @@
      "label": "Season 1, episodes 1–7",
      "time": null
     }
-   ]
+   ],
+   "about": "A new version of One Piece, made by Wit Studio and starting from the very beginning. Luffy, a boy with a rubber body, heads out to sea to gather a crew and become King of the Pirates."
   },
   {
    "id": "invincible",
@@ -251,7 +260,8 @@
      "label": "Season 5 premiere",
      "time": null
     }
-   ]
+   ],
+   "about": "Mark Grayson is an ordinary teenager, except that his father is the strongest superhero on Earth. When his own powers show up, he learns how much being a hero costs. Starts bright and gets very bloody."
   },
   {
    "id": "knight",
@@ -293,7 +303,8 @@
      "label": "Season 2, episode 6",
      "time": "03:00"
     }
-   ]
+   ],
+   "about": "About a century before Game of Thrones, the humble hedge knight Dunk and his small, sharp squire Egg wander through Westeros. A smaller, warmer story than its big siblings, with tourneys, honor and trouble with the powerful."
   },
   {
    "id": "apothecary-movie",
@@ -310,7 +321,8 @@
      "time": null
     }
    ],
-   "movie": "movie/1566920"
+   "movie": "movie/1566920",
+   "about": "An original movie for The Apothecary Diaries. Jinshi has to bring home a consort who died years ago, but her body is strangely well preserved. Maomao comes along to a southern port town, where pirates are after a hidden treasure."
   },
   {
    "id": "apothecary",
@@ -326,7 +338,8 @@
      "label": "Season 3, part 2",
      "time": null
     }
-   ]
+   ],
+   "about": "Maomao, an apothecary's daughter with a love of poisons, is sold as a servant to the emperor's rear palace. Her sharp eye for medicine soon has her solving its mysteries, much to the interest of the handsome official Jinshi."
   },
   {
    "id": "kagurabachi",
@@ -342,7 +355,8 @@
      "label": "Series premiere",
      "time": null
     }
-   ]
+   ],
+   "about": "Chihiro grows up learning his father's craft: forging enchanted swords. Then sorcerers tear his family apart and steal the blades. He goes after them with a sword of his own. Fast, bloody and very stylish."
   },
   {
    "id": "sevenhavens",
@@ -373,7 +387,8 @@
      "label": "Book 2, episodes 10–13",
      "time": null
     }
-   ]
+   ],
+   "about": "After a disaster has shattered the world, a young earthbender finds out that she is the new Avatar, the one after Korra. In this age that makes her a threat, not a savior. With her long-lost twin she looks for the truth about what happened."
   },
   {
    "id": "silo",
@@ -389,7 +404,8 @@
      "label": "Season 4 premiere",
      "time": null
     }
-   ]
+   ],
+   "about": "The last ten thousand people on Earth live in a giant silo deep underground. Nobody knows who built it, and asking is dangerous. Juliette, an engineer from the lowest levels, starts asking. Based on Hugh Howey's books."
   },
   {
    "id": "dandadan",
@@ -399,7 +415,8 @@
    "next": "Season 3, then a movie in 2028",
    "window": "July 2027",
    "sort": "2027-07",
-   "source": "https://www.crunchyroll.com/news/latest/2026/12/20/dandadan-season-3-anime-july-2027-movie-2028-teaser-visuals"
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/20/dandadan-season-3-anime-july-2027-movie-2028-teaser-visuals",
+   "about": "Momo believes in ghosts, Okarun believes in aliens, and each sets out to prove the other wrong. Both turn out to be right, on the same night. A wild mix of action, horror, jokes and first love."
   },
   {
    "id": "chainsaw",
@@ -409,7 +426,8 @@
    "next": "Assassins Arc",
    "window": "Summer 2027",
    "sort": "2027-08.5",
-   "source": "https://www.shonencorner.com/anime/jump-festa/"
+   "source": "https://www.shonencorner.com/anime/jump-festa/",
+   "about": "Denji is broke and hunts devils to pay off his father's debt. After he merges with his chainsaw devil dog Pochita, he can turn into Chainsaw Man and joins the government's devil hunters. Violent, funny and sadder than it looks."
   },
   {
    "id": "rickmorty",
@@ -419,7 +437,8 @@
    "next": "Season 10",
    "window": "Summer 2027",
    "sort": "2027-08.5",
-   "source": "https://bleedingcool.com/tv/rick-and-morty-season-10-tracking-for-summer-2027-harmon-marder/"
+   "source": "https://bleedingcool.com/tv/rick-and-morty-season-10-tracking-for-summer-2027-harmon-marder/",
+   "about": "Rick is a genius, an alcoholic and a terrible influence. He drags his nervous grandson Morty through dimensions, planets and family crises. Mostly standalone sci-fi stories with very dark humor."
   },
   {
    "id": "secretlevel",
@@ -429,7 +448,8 @@
    "next": "Season 2",
    "window": "Summer 2027",
    "sort": "2027-08.5",
-   "source": "https://press.amazonmgmstudios.com/us/en/original-series/secret-level/2"
+   "source": "https://press.amazonmgmstudios.com/us/en/original-series/secret-level/2",
+   "about": "An anthology of short animated films, each set in the world of a different video game. The styles change from episode to episode, and you don't need to know the games. Made by the team behind Love, Death & Robots."
   },
   {
    "id": "frieren",
@@ -439,7 +459,8 @@
    "next": "Season 3",
    "window": "October 2027",
    "sort": "2027-10",
-   "source": "https://en.wikipedia.org/wiki/2027_in_anime"
+   "source": "https://en.wikipedia.org/wiki/2027_in_anime",
+   "about": "The heroes have beaten the Demon King, and the party goes home. For the elf mage Frieren, ten years was barely a moment. After her friends grow old, she travels their road again to understand them. Quiet, moving and gorgeous."
   },
   {
    "id": "jjk",
@@ -449,7 +470,8 @@
    "next": "Season 4, The Culling Game part 2",
    "window": "October 2027",
    "sort": "2027-10",
-   "source": "https://www.shonencorner.com/anime/jump-festa/"
+   "source": "https://www.shonencorner.com/anime/jump-festa/",
+   "about": "Yuji swallows a cursed finger to save his friends and ends up sharing his body with Sukuna, the king of curses. He joins a school for sorcerers who fight monsters born from human fear. Spectacular fights and little mercy."
   },
   {
    "id": "spyfamily",
@@ -459,7 +481,8 @@
    "next": "Season 4, then a movie",
    "window": "October 2027",
    "sort": "2027-10",
-   "source": "https://www.crunchyroll.com/news/latest/2026/12/20/spy-x-family-anime-season-4-october-2027-movie-2-winter-2027-release"
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/20/spy-x-family-anime-season-4-october-2027-movie-2-winter-2027-release",
+   "about": "For a mission, the spy Twilight needs a family. So he adopts Anya, who secretly reads minds, and marries Yor, who secretly kills people. Nobody tells anybody. A cozy comedy about a fake family that becomes a real one."
   },
   {
    "id": "dungeon",
@@ -469,7 +492,8 @@
    "next": "Season 2",
    "window": "October 2027",
    "sort": "2027-10",
-   "source": "https://media.netflix.com/en/only-on-netflix/81564899"
+   "source": "https://media.netflix.com/en/only-on-netflix/81564899",
+   "about": "Laios's sister has been eaten by a dragon deep inside a dungeon. There is no money left for food, so his party cooks the monsters on the way down. Part cooking show, part fantasy adventure, with a darker story underneath."
   },
   {
    "id": "mushoku",
@@ -479,7 +503,8 @@
    "next": "Season 3, part 2",
    "window": "2027",
    "sort": "2027-99",
-   "source": "https://www.crunchyroll.com/news/latest/2026/9/28/mushoku-tensei-jobless-reincarnation-season-3-cour2-anime-premiere-2027"
+   "source": "https://www.crunchyroll.com/news/latest/2026/9/28/mushoku-tensei-jobless-reincarnation-season-3-cour2-anime-premiere-2027",
+   "about": "A 34-year-old shut-in dies and is reborn as Rudeus in a world of magic, with all his memories. This time he wants to live without regrets. A huge fantasy life story, with a hero who starts out as a deeply flawed person."
   },
   {
    "id": "alya",
@@ -489,7 +514,8 @@
    "next": "Season 2",
    "window": "2027",
    "sort": "2027-99",
-   "source": "https://www.crunchyroll.com/news/latest/2026/9/20/alya-sometimes-hides-her-feelings-in-russian-season-2-anime-teaser-trailer"
+   "source": "https://www.crunchyroll.com/news/latest/2026/9/20/alya-sometimes-hides-her-feelings-in-russian-season-2-anime-teaser-trailer",
+   "about": "Alya is the perfect student and icy to everyone. Only to Masachika, the slacker next to her, does she mumble sweet things in Russian, sure that he can't understand. He understands every word. A light school romance."
   },
   {
    "id": "elite",
@@ -499,7 +525,8 @@
    "next": "Season 5, part 1",
    "window": "2027",
    "sort": "2027-99",
-   "source": "https://www.crunchyroll.com/news/latest/2026/11/22/classroom-of-the-elite-season-5-part-1-anime-2027-premiere-teaser-trailer-visual"
+   "source": "https://www.crunchyroll.com/news/latest/2026/11/22/classroom-of-the-elite-season-5-part-1-anime-2027-premiere-teaser-trailer-visual",
+   "about": "At an elite school run by the government, everything is a competition between classes, with points as money. Ayanokoji sits in the lowest class and hides how capable he is. Mind games more than school life."
   },
   {
    "id": "bocchi",
@@ -509,7 +536,8 @@
    "next": "Prequel movie, season 2 later",
    "window": "2027",
    "sort": "2027-99",
-   "source": "https://comicbook.com/anime/news/after-5-years-a-fan-favorite-anime-to-return-with-new-movie-ahead-of-season-2/"
+   "source": "https://comicbook.com/anime/news/after-5-years-a-fan-favorite-anime-to-return-with-new-movie-ahead-of-season-2/",
+   "about": "Hitori plays guitar brilliantly, but alone in her closet, because talking to people terrifies her. Then a band needs a guitarist right now. A very funny and inventive look at social anxiety, with great songs."
   },
   {
    "id": "firefly",
@@ -519,7 +547,8 @@
    "next": "Season 2",
    "window": "2027",
    "sort": "2027-99",
-   "source": "https://www.crunchyroll.com/news/latest/2026/12/25/firefly-wedding-season-2-anime-announced-for-2027"
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/25/firefly-wedding-season-2-anime-announced-for-2027",
+   "about": "Satoko, a nobleman's daughter in Meiji-era Japan, doesn't have long to live and wants to marry well for her family. When an assassin comes to kill her, she proposes to him to save her life. A tense, romantic drama."
   },
   {
    "id": "konosuba",
@@ -529,7 +558,8 @@
    "next": "Season 4",
    "window": "2027",
    "sort": "2027-99",
-   "source": "https://www.crunchyroll.com/news/latest/2026/7/26/konosuba-gods-blessing-on-this-wonderful-world-season-4-anime-2027-release-date-teaser-visual-staff"
+   "source": "https://www.crunchyroll.com/news/latest/2026/7/26/konosuba-gods-blessing-on-this-wonderful-world-season-4-anime-2027-release-date-teaser-visual-staff",
+   "about": "Kazuma dies an embarrassing death and gets a new life in a fantasy world. As his one bonus he picks the goddess Aqua, who turns out to be useless. With an explosion-mad mage and a clueless knight, it only gets worse. Pure comedy."
   },
   {
    "id": "rascal",
@@ -540,7 +570,8 @@
    "window": "N/A",
    "sort": "9999",
    "source": "https://todaysscreening.com/rascal-does-not-dream-of-a-dear-friend-2026/",
-   "movie": "movie/1553200"
+   "movie": "movie/1553200",
+   "about": "Sakuta meets a girl in a bunny costume in the library, and nobody else can see her. Such strange things happen to teenagers here when their worries get too heavy. A clever, tender story that sounds sillier than it is."
   },
   {
    "id": "takopi",
@@ -551,7 +582,8 @@
    "window": "N/A",
    "sort": "9999",
    "source": "https://www.anime2you.de/news/1042628/takopis-original-sin-film-starttermin/",
-   "movie": "movie/1700953"
+   "movie": "movie/1700953",
+   "about": "Takopi, a cheerful little alien, wants to make a lonely girl smile with his happy gadgets. He doesn't understand how bad her life is. Short and powerful, but very dark: it deals with bullying, abuse and suicide."
   },
   {
    "id": "rezero",
@@ -559,7 +591,8 @@
    "cover": "rezero.jpg",
    "status": "soon",
    "next": "Season 5",
-   "source": "https://weekend-anime.jp/en/rezero-season-5-confirmed-en/"
+   "source": "https://weekend-anime.jp/en/rezero-season-5-confirmed-en/",
+   "about": "Subaru suddenly finds himself in a fantasy world with a single power: when he dies, he goes back to an earlier point. Only he remembers. He uses it to save the people he loves, and it wears him down."
   },
   {
    "id": "witchhat",
@@ -567,7 +600,8 @@
    "cover": "witchhat.jpg",
    "status": "soon",
    "next": "Season 2",
-   "source": "https://otakuapex.com/status/witch-hat-atelier-season-2/"
+   "source": "https://otakuapex.com/status/witch-hat-atelier-season-2/",
+   "about": "Coco dreams of magic, but only those born to it are said to be able to use it. Then she sees how spells are really made, and one mistake changes everything. She becomes a witch's apprentice. Drawn like a storybook."
   },
   {
    "id": "daemons",
@@ -575,7 +609,8 @@
    "cover": "daemons.jpg",
    "status": "soon",
    "next": "Season 2",
-   "source": "https://www.crunchyroll.com/news/latest/2026/9/19/daemons-of-the-shadow-realm-season-2-anime-announced"
+   "source": "https://www.crunchyroll.com/news/latest/2026/9/19/daemons-of-the-shadow-realm-season-2-anime-announced",
+   "about": "Yuru lives as a hunter in a remote mountain village, where his twin sister has a secret duty. When attackers break in, he learns that little of what he was told is true. Spirits in pairs fight beside people. By the creator of Fullmetal Alchemist."
   },
   {
    "id": "demonslayer",
@@ -583,7 +618,8 @@
    "cover": "demonslayer.jpg",
    "status": "soon",
    "next": "Infinity Castle part 2, movie",
-   "source": "https://furansujapon.com/en/demon-slayer-infinity-castle-part-2-release-date/"
+   "source": "https://furansujapon.com/en/demon-slayer-infinity-castle-part-2-release-date/",
+   "about": "Tanjiro comes home to find his family killed and his sister Nezuko turned into a demon. He joins the Demon Slayer Corps to find a cure. Known for some of the best-looking fights in anime."
   },
   {
    "id": "herox",
@@ -591,7 +627,8 @@
    "cover": "herox.jpg",
    "status": "soon",
    "next": "Season 2",
-   "source": "https://www.businessupturn.com/entertainment/anime/to-be-hero-x-season-2-release-date-updates-cast-news-and-plot-details-everything-we-know-so-far/"
+   "source": "https://www.businessupturn.com/entertainment/anime/to-be-hero-x-season-2-release-date-updates-cast-news-and-plot-details-everything-we-know-so-far/",
+   "about": "In this world, heroes get their powers from the trust people have in them, so fame decides who is strong. Each arc follows a different hero on the way to a big tournament. Switches between 2D and 3D animation."
   },
   {
    "id": "drstone",
@@ -599,7 +636,8 @@
    "cover": "drstone.jpg",
    "status": "soon",
    "next": "Terraforming, sequel anime",
-   "source": "https://donotaku.com/en/news/dr-stone-terraforming-anime-sequel-announced"
+   "source": "https://donotaku.com/en/news/dr-stone-terraforming-anime-sequel-announced",
+   "about": "One day all of humanity turns to stone. Thousands of years later the science genius Senku wakes up and decides to rebuild civilization from zero, one invention at a time. Clever, loud and full of real science."
   },
   {
    "id": "kaguya",
@@ -607,7 +645,8 @@
    "cover": "kaguya.jpg",
    "status": "soon",
    "next": "The Final Chapter, movie",
-   "source": "https://en.wikipedia.org/wiki/Kaguya-sama:_Love_Is_War_(TV_series)"
+   "source": "https://en.wikipedia.org/wiki/Kaguya-sama:_Love_Is_War_(TV_series)",
+   "about": "Kaguya and Miyuki lead the student council, and they are in love. But whoever confesses first loses. So two geniuses wage an absurd war of tactics to make the other say it. One of the best romantic comedies around."
   },
   {
    "id": "lycoris",
@@ -615,7 +654,8 @@
    "cover": "lycoris.jpg",
    "status": "soon",
    "next": "New anime project, format unknown",
-   "source": "https://www.anitoonsplus.com/2026/09/lycoris-recoil-new-animation-project.html"
+   "source": "https://www.anitoonsplus.com/2026/09/lycoris-recoil-new-animation-project.html",
+   "about": "Behind a cozy Tokyo cafe works a secret group of girls who stop crime before anyone notices. Chisato, their best agent, refuses to kill. Her new partner Takina does everything by the book. Stylish action with great chemistry."
   },
   {
    "id": "pluribus",
@@ -623,7 +663,8 @@
    "cover": "pluribus.jpg",
    "status": "soon",
    "next": "Season 2, filming now",
-   "source": "https://screenrant.com/pluribus-season-2-first-look-apple-tv/"
+   "source": "https://screenrant.com/pluribus-season-2-first-look-apple-tv/",
+   "about": "A strange event makes nearly everyone on Earth peaceful and content. Carol, a grumpy author of romance novels, is one of the very few left unchanged, and she wants the old world back. By Vince Gilligan, who made Breaking Bad."
   },
   {
    "id": "vinland",
@@ -631,7 +672,8 @@
    "cover": "vinland.jpg",
    "status": "none",
    "next": "Season 3 not in progress",
-   "source": "https://kotaku.com/vinland-sagas-creator-has-no-good-news-on-season-3-the-project-is-not-currently-in-progress-2000749374"
+   "source": "https://kotaku.com/vinland-sagas-creator-has-no-good-news-on-season-3-the-project-is-not-currently-in-progress-2000749374",
+   "about": "Young Thorfinn joins the Viking band that killed his father, only to get his revenge one day. What starts as a brutal war story turns into something rarer: a story about how to live without violence."
   },
   {
    "id": "hells",
@@ -639,7 +681,8 @@
    "cover": "hells.jpg",
    "status": "none",
    "next": "No season 3 yet",
-   "source": "https://animeupdates.com/buzz/hells-paradise-season-3-status"
+   "source": "https://animeupdates.com/buzz/hells-paradise-season-3-status",
+   "about": "The ninja Gabimaru waits for his execution, but nothing manages to kill him. He gets one chance at a pardon: find the elixir of life on an island nobody returns from. Beautiful, gruesome and strange."
   },
   {
    "id": "dressup",
@@ -647,7 +690,8 @@
    "cover": "dressup.jpg",
    "status": "none",
    "next": "No season 3 yet",
-   "source": "https://animenextseason.com/my-dress-up-darling-season-3/"
+   "source": "https://animenextseason.com/my-dress-up-darling-season-3/",
+   "about": "Gojo makes traditional dolls and has no friends who know about it. Marin is the most popular girl in class and wants to cosplay. She needs someone who can sew. A sweet romance about being open about what you love."
   },
   {
    "id": "affection",
@@ -655,7 +699,8 @@
    "cover": "affection.jpg",
    "status": "none",
    "next": "No season 2 yet",
-   "source": "https://amigurumiche.com/a-sign-of-affection-anime/"
+   "source": "https://amigurumiche.com/a-sign-of-affection-anime/",
+   "about": "Yuki is a deaf student whose world is small and quiet. Itsuomi speaks several languages, loves to travel and wants to learn hers. A gentle, grown-up romance told partly in sign language."
   },
   {
    "id": "fragrant",
@@ -663,7 +708,8 @@
    "cover": "fragrant.jpg",
    "status": "none",
    "next": "No season 2 yet",
-   "source": "https://www.animesparks.blog/blog/the-fragrant-flower-blooms-with-dignity-season-2"
+   "source": "https://www.animesparks.blog/blog/the-fragrant-flower-blooms-with-dignity-season-2",
+   "about": "Rintaro looks scary and goes to a school with a bad name. Kaoruko goes to the posh girls' school next door and loves the cakes at his family's bakery. Their schools can't stand each other. Warm and kind through and through."
   },
   {
    "id": "zom100",
@@ -671,7 +717,8 @@
    "cover": "zom100.jpg",
    "status": "none",
    "next": "No season 2 yet",
-   "source": "https://www.cbr.com/zom-100-leaves-netflix/"
+   "source": "https://www.cbr.com/zom-100-leaves-netflix/",
+   "about": "After three years in a job from hell, Akira wakes up to a zombie apocalypse and is overjoyed: no more work. He writes a list of 100 things to do before he turns into a zombie. Colorful, silly and full of life."
   },
   {
    "id": "percy",
@@ -679,7 +726,8 @@
    "cover": "percy.jpg",
    "status": "none",
    "next": "Season 4 not renewed yet",
-   "source": "https://www.forbes.com/sites/monicamercuri/2026/12/11/percy-jackson-season-4-faces-an-uncertain-future-after-season-3-ends-on-a-cliffhanger/"
+   "source": "https://www.forbes.com/sites/monicamercuri/2026/12/11/percy-jackson-season-4-faces-an-uncertain-future-after-season-3-ends-on-a-cliffhanger/",
+   "about": "Percy finds out that the Greek gods are real, and that one of them is his father. At Camp Half-Blood he learns to use his powers and gets sent on dangerous quests. Based closely on Rick Riordan's books."
   },
   {
    "id": "lanterns",
@@ -687,7 +735,8 @@
    "cover": "lanterns.jpg",
    "status": "none",
    "next": "Season 2 not renewed yet",
-   "source": "https://www.fanbolt.com/185054/lanterns-season-2/"
+   "source": "https://www.fanbolt.com/185054/lanterns-season-2/",
+   "about": "Two Green Lanterns, the veteran Hal Jordan and the recruit John Stewart, look into a murder in the American heartland. More a dark detective story than a colorful superhero show. Part of the new DC universe."
   },
   {
    "id": "superman",
@@ -695,7 +744,8 @@
    "cover": "superman.jpg",
    "status": "none",
    "next": "Season 4 not renewed yet",
-   "source": "https://bleedingcool.com/tv/my-adventures-with-superman-jake-wyatt-offers-latest-season-4-update/"
+   "source": "https://bleedingcool.com/tv/my-adventures-with-superman-jake-wyatt-offers-latest-season-4-update/",
+   "about": "Clark Kent, Lois Lane and Jimmy Olsen are in their twenties and interns at the Daily Planet. Clark is only just learning what he can do and where he comes from. A bright, romantic Superman with an anime feel."
   },
   {
    "id": "visionquest",
@@ -703,7 +753,8 @@
    "cover": "visionquest.jpg",
    "status": "none",
    "next": "No season 2 announced",
-   "source": "https://www.9to5marvel.com/will-there-be-visionquest-season-2/"
+   "source": "https://www.9to5marvel.com/will-there-be-visionquest-season-2/",
+   "about": "After WandaVision, the white Vision has his old memories but doesn't know who he is. He tries to work out what makes him a person, and runs into other minds that Tony Stark's world left behind. Marvel, on the thoughtful side."
   },
   {
    "id": "franxx",
@@ -711,7 +762,8 @@
    "cover": "franxx.jpg",
    "status": "finished",
    "next": "Anime finished",
-   "source": null
+   "source": null,
+   "about": "In a ruined future, teenagers are raised to pilot giant robots in pairs, a boy and a girl. Hiro has failed at it until he meets Zero Two, a pilot with horns whose partners don't last long. Romance, robots and a wild ending."
   },
   {
    "id": "aot",
@@ -719,7 +771,8 @@
    "cover": "aot.jpg",
    "status": "finished",
    "next": "Anime finished",
-   "source": null
+   "source": null,
+   "about": "What is left of humanity lives behind enormous walls, safe from the man-eating Titans, until one breaks through. Eren swears to wipe them out. The answers he finds turn the whole story on its head. Epic and grim."
   },
   {
    "id": "nier",
@@ -727,7 +780,8 @@
    "cover": "nier.jpg",
    "status": "finished",
    "next": "Anime finished",
-   "source": null
+   "source": null,
+   "about": "Earth has been taken over by machines. The androids 2B and 9S fight to win it back for humans who fled to the moon. On the way they notice how human the machines are becoming. Based on the game NieR:Automata."
   },
   {
    "id": "horimiya",
@@ -735,7 +789,8 @@
    "cover": "horimiya.jpg",
    "status": "finished",
    "next": "Anime finished",
-   "source": null
+   "source": null,
+   "about": "Hori is popular at school and a tired big sister at home. Miyamura seems gloomy, but hides tattoos and piercings. By chance they see each other's other side. A relaxed romance that doesn't keep you waiting."
   },
   {
    "id": "deathnote",
@@ -743,7 +798,8 @@
    "cover": "deathnote.jpg",
    "status": "finished",
    "next": "Anime finished",
-   "source": null
+   "source": null,
+   "about": "The brilliant student Light finds a notebook that kills anyone whose name is written in it. He decides to rid the world of criminals. The detective L decides to find him. A legendary game of cat and mouse."
   },
   {
    "id": "tonikawa",
@@ -751,7 +807,8 @@
    "cover": "tonikawa.jpg",
    "status": "none",
    "next": "No news found",
-   "source": null
+   "source": null,
+   "about": "Nasa is hit by a truck, saved by a beautiful girl named Tsukasa, and asks her out on the spot. She says yes, if they get married. So they do. A very sweet comedy about newlyweds getting to know each other."
   },
   {
    "id": "foolnight",
@@ -759,7 +816,8 @@
    "cover": "foolnight.jpg",
    "status": "none",
    "next": "No season 2 yet",
-   "source": "https://www.whats-on-netflix.com/news/anime/fool-night-season-2-netflix-renewal-status/"
+   "source": "https://www.whats-on-netflix.com/news/anime/fool-night-season-2-netflix-renewal-status/",
+   "about": "Thick clouds have blocked out the sun and plants are dying. People near the end can let themselves be turned into plants, for money, so that others can breathe. Toshiro, who has nothing left, says yes. Bleak and haunting sci-fi."
   },
   {
    "id": "heavenly",
@@ -768,7 +826,8 @@
    "status": "none",
    "next": "No season 2 yet",
    "source": "https://anisaki.hatenadiary.com/entry/tengoku-daimakyo-season2",
-   "tmdb": "tv/208891"
+   "tmdb": "tv/208891",
+   "about": "In a ruined Japan full of monsters, Maru and his bodyguard Kiruko search for a place called Heaven. Elsewhere, children grow up behind walls and don't know there is an outside. Two mysteries that slowly come together."
   },
   {
    "id": "smoking",
@@ -776,7 +835,8 @@
    "cover": "smoking.jpg",
    "status": "none",
    "next": "No season 2 yet",
-   "source": "https://wasabipop.com/article/smoking-behind-supermarket-with-you-season-1-finale/"
+   "source": "https://wasabipop.com/article/smoking-behind-supermarket-with-you-season-1-finale/",
+   "about": "Sasaki, a worn-out office worker in his forties, has one bright spot: the friendly cashier at his supermarket. Behind the store he starts sharing smoke breaks with the cool, teasing Tayama. He doesn't notice who she is. Quiet and grown-up."
   },
   {
    "id": "gnosia",
@@ -784,7 +844,8 @@
    "cover": "gnosia.jpg",
    "status": "finished",
    "next": "Anime finished",
-   "source": null
+   "source": null,
+   "about": "On a drifting spaceship, some of the crew are Gnosia, who want to wipe out everyone else. Each round the group votes on who to put to sleep. Yuri lives through it again and again in a time loop. Like Werewolf in space."
   },
   {
    "id": "severance",
@@ -793,7 +854,8 @@
    "status": "soon",
    "source": "https://www.macworld.com/article/3200529/apple-teases-severance-season-3-in-cryptic-tweet.html",
    "next": "Season 3, in production",
-   "tmdb": "tv/95396"
+   "tmdb": "tv/95396",
+   "about": "At Lumon Industries, some workers have their memories split: at work they know nothing of their private lives, and at home nothing of work. Mark's team starts to wonder what they are really doing there. Eerie, funny and gripping."
   },
   {
    "id": "wildwood",
@@ -805,7 +867,8 @@
    "window": "N/A",
    "sort": "9999",
    "tmdb": "movie/791523",
-   "movie": "movie/791523"
+   "movie": "movie/791523",
+   "about": "A flock of crows carries off Prue's baby brother into the Impassable Wilderness, a forest at the edge of Portland. With her classmate Curtis she goes after him and finds a magical world at war. Stop-motion by LAIKA, the studio behind Coraline."
   }
  ]
 }

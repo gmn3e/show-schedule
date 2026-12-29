@@ -87,6 +87,27 @@ section+section{border-top:1px solid var(--line)}
 @media(max-width:480px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}#none{grid-template-columns:1fr}}
 .quiet{padding-block:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--soft)}summary::-webkit-details-marker{display:none}summary::before{content:"+";font-size:22px;line-height:1;width:16px}details[open] summary::before{content:"–"}summary:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}details[open] #none{padding:12px 0 24px}
 footer{background:var(--red);color:#fff}
+html:has(dialog[open]){overflow:hidden}
+#card{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:12px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 48px #0009}
+#card::backdrop{background:#1b0806c7}
+#card[open]{animation:up .18s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.head{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:end;background:var(--red);color:#fff;padding:20px}
+.head h2{font-size:clamp(20px,5.4vw,26px);margin:0;overflow-wrap:break-word}
+.head .tile{font-size:14px;padding:10px 8px}
+.head p{margin-top:8px;font-weight:700;line-height:1.35}
+#shut{position:sticky;float:right;top:8px;margin:8px 8px -52px 0;z-index:1;width:44px;height:44px;border:0;border-radius:99px;background:#190a08b8;padding:0;cursor:pointer}
+#shut svg{display:block;width:18px;height:18px;margin:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.body{padding:18px 20px 20px}
+.body h3{font-size:18px;margin:20px 0 6px}
+.plan{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.35}
+.plan b{font-weight:900}.plan span{text-align:right}
+.plan .past{color:var(--soft)}
+.plan .next{background:var(--sun);color:#190a08;margin:0 -10px;padding:10px;border-radius:6px;border-bottom:0}
+.plan em{grid-column:1/-1;font-style:normal;font-weight:700;font-size:14px}
+.body .note{color:var(--soft);margin-top:10px;font-size:15px}
+.go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;padding:8px 16px;border-radius:8px;background:light-dark(#d42a1c,#b32114);color:#fff;font-weight:900;text-align:center}
+#shut:focus-visible,.go:focus-visible{outline:3px solid light-dark(#190a08,#ffd21f);outline-offset:2px}
 </style>
 <main>
 <section class="band" id="sOut" hidden><h2>Out now</h2><p class="sub">The last announced date has passed.</p><div class="wall" id="out"></div></section>
@@ -95,6 +116,7 @@ footer{background:var(--red);color:#fff}
 <section class="band quiet"><details><summary id="quiet">Shows with no news</summary><div id="none"></div></details></section>
 </main>
 <footer class="band"><p id="foot"></p><p id="credit">Episode dates are checked with <a href="https://anilist.co" target="_blank" rel="noopener" style="color:inherit">AniList</a> and <a href="https://www.tvmaze.com" target="_blank" rel="noopener" style="color:inherit">TVmaze</a>. Covers: <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. Streaming in Germany: JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
+<dialog id="card" aria-labelledby="cardh"><button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div id="inner"></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -110,7 +132,7 @@ const plain=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toL
 const text=s=>plain([s.title,s.next,s.window,s.where,s.n&&s.n.label,s.n&&day(s.n.date).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})].filter(Boolean).join(' '));
 const NEW={};
 const tag=s=>`id="show-${esc(s.id)}" data-t="${esc(text(s))}" data-n="${esc(plain(s.title).replace(/ /g,''))}"`;
-const link=(s,h)=>/^https:\/\//.test(s.source||'')?`<a ${tag(s)} href="${esc(s.source)}" target="_blank" rel="noopener">${h}</a>`:`<div ${tag(s)}>${h}</div>`;
+const link=(s,h)=>`<a ${tag(s)} href="#show-${esc(s.id)}" aria-haspopup="dialog">${h}</a>`;
 const az=(a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base',numeric:true});
 const MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const per=s=>{const w=String(s.window||'').toLowerCase(),y=(w.match(/\d{4}/)||[])[0],m=MON.findIndex(n=>w.includes(n))+1,q=/spring/.test(w)?'05.5':/summer/.test(w)?'08.5':/fall|autumn/.test(w)?'11.5':'';
@@ -146,7 +168,45 @@ const news=(L,shown)=>{
   $('fresh').innerHTML=recent.map(li).join('');
   $('many').textContent=recent.length;$('many').setAttribute('aria-label',`${recent.length} ${recent.length===1?'change':'changes'}`);
 };
-$('news').addEventListener('click',e=>{const a=e.target.closest('a');const c=a&&$(a.hash.slice(1));if(c&&box.contains(c))box.open=true});
+// The card of one show. It has its own address (#show-id), so Back closes it and it can be shared.
+const ALL=new Map(),card=$('card');
+const row=(x,next)=>{const n=left(x.date);
+  return `<li class="${n<0?'past':x===next?'next':''}"><b>${esc(x.label)}</b><span>${long(x.date)}${x.time?', '+esc(x.time):''}</span>${x===next?`<em>${n<2?count(n):'In '+count(n)}</em>`:n<0?'<em>Out now</em>':''}</li>`};
+const plan=s=>{
+  if(s.status==='dated'){
+    const L=s.dates.slice().sort((a,b)=>a.date<b.date?-1:1),next=L.find(x=>left(x.date)>=0),last=L[L.length-1].label;
+    const more=/premiere|part \d|episode \d+$/i.test(last)?'Later episodes show up here once their dates are known.':'';
+    return `<ul class="plan">${L.map(x=>row(x,next)).join('')}</ul>${more?`<p class="note">${more}</p>`:''}`;
+  }
+  if(s.window==='N/A')return `<p>It has been in cinemas, but can’t be streamed yet. There is no streaming date so far.</p>`;
+  if(s.status==='window')return `<ul class="plan"><li><b>${esc(s.next)}</b><span>${esc(s.window)}</span></li></ul><p class="note">The exact day isn’t known yet.</p>`;
+  if(s.status==='soon')return `<ul class="plan"><li><b>${esc(s.next)}</b><span>No date yet</span></li></ul>`;
+  return `<p>${esc(s.next)}. Nothing is announced right now.</p>`;
+};
+const fill=s=>{
+  const src=/^https:\/\//.test(s.source||'')?new URL(s.source):null;
+  $('inner').innerHTML=`<div class="head">${pic(s)}<div><h2 id="cardh">${esc(s.title)}</h2>${s.where?`<p>${esc(s.where)}</p>`:''}</div></div><div class="body">${s.about?`<p>${esc(s.about)}</p>`:''}<h3>Schedule</h3>${plan(s)}${src?`<a class="go" href="${esc(src.href)}" target="_blank" rel="noopener">Source: ${esc(src.hostname.replace(/^www\./,''))}</a>`:''}</div>`;
+};
+let pushed=false;
+const open=(id,push)=>{
+  const s=ALL.get(id);if(!s)return false;
+  fill(s);if(!card.open)card.showModal();card.scrollTop=0;
+  if(push){history.pushState(null,'','#show-'+id);pushed=true}
+  return true;
+};
+const home=()=>history.replaceState(null,'',location.pathname+location.search);
+const shut=()=>{if(pushed)history.back();else{card.close();home()}};
+const follow=()=>{const m=location.hash.match(/^#show-(.+)$/);if(!m||!open(decodeURIComponent(m[1]),false)){pushed=false;if(card.open)card.close()}};
+addEventListener('popstate',()=>{pushed=false;follow()});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#show-"]');
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();open(decodeURIComponent(a.hash.slice(6)),true);
+});
+$('shut').addEventListener('click',shut);
+card.addEventListener('cancel',e=>{e.preventDefault();shut()});
+card.addEventListener('click',e=>{if(e.target===card)shut()});
+card.addEventListener('close',()=>{if(location.hash.startsWith('#show-')){if(pushed)history.back();else home()}});
 // Cleared changes are remembered in this browser only.
 const mark=x=>[x.id,x.on,x.text].join('|');let gone=[],all=[];
 try{const v=JSON.parse(localStorage.getItem('cleared'));if(Array.isArray(v))gone=v}catch{}
@@ -159,6 +219,7 @@ const get=f=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject())
 Promise.all([get('data.json'),get('news.json').catch(()=>({items:[]}))]).then(([D,N])=>{
   all=Array.isArray(N.items)?N.items:[];const L=all.filter(x=>!gone.includes(mark(x)));
   for(const x of all)if(left(x.on)>=-14&&!NEW[x.id])NEW[x.id]=x.tag;
+  for(const s of D.shows)ALL.set(s.id,s);
   const dated=[],out=[];
   for(const s of D.shows.filter(s=>s.status==='dated')){
     const n=s.dates.slice().sort((a,b)=>a.date<b.date?-1:1).find(x=>left(x.date)>=0);
@@ -174,9 +235,9 @@ Promise.all([get('data.json'),get('news.json').catch(()=>({items:[]}))]).then(([
   $('soon').innerHTML=by('soon').sort(az).map(s=>small(s)).join('');
   $('none').innerHTML=by('none').sort(az).map(s=>link(s,`${pic(s)}<div><h3>${esc(s.title)}</h3><p class="s">${esc(s.next)}</p></div>`)).join('');
   $('quiet').textContent=`${by('none').length} waiting for news`;
-  $('foot').textContent=`Last checked ${long(D.updated)}. Dates are for Germany where one is known. Tap a show for its source.`;
+  $('foot').textContent=`Last checked ${long(D.updated)}. Dates are for Germany where one is known. Tap a show for its schedule and source.`;
   news(L,new Set(D.shows.filter(s=>s.status!=='finished').map(s=>s.id)));
-  search();
+  search();follow();
 }).catch(()=>{$('lead').textContent='The schedule could not be loaded. Reload the page to try again.'});
 }
 </script>
