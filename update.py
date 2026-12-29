@@ -1,12 +1,16 @@
-"""Daily date check for the show schedule. Standard library only, no keys.
+"""Daily date check for the show schedule. Standard library only.
 
-It only touches shows that already have a confirmed date ("dated" in data.json):
+Shows with a date ("dated" in data.json), from AniList and TVmaze:
   - if a database moves an episode, the date on the page moves too
   - once a show is running, its next episode is added
-Everything else (new seasons, announcements, status) is left alone.
+With the secret TMDB_KEY also:
+  - a show without a date gets one when TMDB and a second database list the same day
+    (a day in the show's own list "skip" is never used)
+  - a movie that waits for streaming (window "N/A", field "movie") changes once it can be streamed in Germany
+Everything else is left alone.
 "python3 update.py --report" changes nothing and only prints.
 """
-import datetime as dt, json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import datetime as dt, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -130,6 +134,130 @@ def check(show, seen, today, notes):
         show["next"] = coming[0]["label"]
     return {"src": src, "off": usual if abs(usual) <= 1 else 0, "eps": keep}
 
+# ---- With TMDB: first dates, and movies on streaming ----
+SERVICES = {"Crunchyroll": "Crunchyroll", "Netflix": "Netflix", "Apple TV": "Apple TV", "Amazon Prime Video": "Prime Video", "Disney Plus": "Disney+",
+            "HBO Max": "HBO Max", "Paramount Plus": "Paramount+", "Animation Digital Network": "ADN", "WOW": "WOW", "RTL+": "RTL+"}
+OPEN = ", not confirmed yet"
+
+def tmdb(path, **query):
+    import covers
+    try:
+        return covers.tmdb(path, **query)
+    except SystemExit as e:
+        raise RuntimeError(str(e)) from None
+
+def service(ref):
+    """Where it can be streamed in Germany with a subscription or for free, or None. Renting and buying do not count."""
+    de = tmdb(ref + "/watch/providers").get("results", {}).get("DE", {})
+    names = [p["provider_name"] for k in ("flatrate", "free", "ads") for p in de.get(k, [])]
+    for start, name in SERVICES.items():
+        if any(n.startswith(start) for n in names):
+            return name
+    return names[0][:24] if names else None
+
+def second(show, date, season, episode):
+    """The name of another database that lists the same day, or None."""
+    got = call("https://api.tvmaze.com/singlesearch/shows?embed=nextepisode&q=" + urllib.parse.quote(show["title"]))
+    e = ((got or {}).get("_embedded") or {}).get("nextepisode")
+    if e and plain(got["name"]) == plain(show["title"]) and e.get("airdate") == date.isoformat():
+        return "TVmaze"
+    got = call("https://graphql.anilist.co", {"query": QUERY, "variables": {"s": show["title"]}})
+    for m in ((got or {}).get("data") or {}).get("Page", {}).get("media", []):
+        d = m["startDate"]
+        days = [dt.datetime.fromtimestamp(n["airingAt"], BERLIN).date() for n in m["airingSchedule"]["nodes"]]
+        if all(d.values()):
+            days.append(dt.date(d["year"], d["month"], d["day"]))
+        if any(abs((x - date).days) <= 1 for x in days):
+            return "AniList"
+    return None
+
+def first_date(show, ref, today, notes):
+    text = show["next"].lower()
+    if "movie" in text and ("season" not in text or text.index("movie") < text.index("season")):
+        return   # the next thing is a movie: that is for the monthly check
+    e = tmdb(ref).get("next_episode_to_air")
+    if not e or not e.get("air_date") or not e["season_number"]:
+        return
+    date, season, n = day(e["air_date"]), e["season_number"], e["episode_number"]
+    want = re.search(r"season (\d+)", text)
+    if not today <= date <= today + dt.timedelta(730) or e["air_date"] in show.get("skip", []):
+        return
+    if want and int(want[1]) != season:
+        notes.append(f"{show['title']}: TMDB lists season {season} on {date}, the page waits for season {want[1]}; page kept")
+        return
+    other = second(show, date, season, n)
+    if not other:
+        notes.append(f"{show['title']}: only TMDB lists {date}; page kept")
+        return
+    same = [x["episode_number"] for x in tmdb(f"{ref}/season/{season}")["episodes"] if x.get("air_date") == e["air_date"]]
+    last = max(same + [n])
+    label = f"Season {season}, episodes {n}–{last}" if last > n else f"Season {season} premiere" if n == 1 else f"Season {season}, episode {n}"
+    where = service(ref) or "Service open"
+    for k in ("window", "sort"):
+        show.pop(k, None)
+    show.update(status="dated", next=label, where=where + OPEN, dates=[{"date": e["air_date"], "label": label, "time": None}])
+    notes.append(f"{show['title']}: {label} on {date}, listed by TMDB and {other}")
+
+def movie(show, memory, today, notes):
+    base = re.sub(r", on streaming$", "", show["next"])
+    if show["status"] == "dated":   # in German cinemas: once that day is over, it waits for streaming
+        if any(day(x["date"]) >= today for x in show["dates"]):
+            return
+        for k in ("dates", "where"):
+            show.pop(k, None)
+        show.update(status="window", window="N/A", sort="9999", next=base + ", on streaming")
+        notes.append(f"{show['title']}: cinema date is over, now waiting for streaming")
+    where = service(show["movie"])
+    if where:
+        for k in ("window", "sort"):
+            show.pop(k, None)
+        label = base + ", now streaming"
+        show.update(status="dated", next=label, where=where, dates=[{"date": today.isoformat(), "label": label, "time": None}])
+        notes.append(f"{show['title']}: can be streamed in Germany on {where}")
+        return
+    for c in tmdb(show["movie"] + "/release_dates")["results"]:
+        for x in c["release_dates"] if c["iso_3166_1"] == "DE" else []:
+            d = x["release_date"][:10]
+            if x["type"] == 4 and memory.get(show["id"]) != d:   # may be to buy or rent only: a hint for the monthly check
+                memory[show["id"]] = d
+                notes.append(f"{show['title']}: TMDB lists a digital release in Germany on {d}")
+
+def with_tmdb(data, new, today, notes):
+    import covers
+    refs, missing = new.setdefault("_tmdb", {}), []
+    memory, changed = new.setdefault("_digital", {}), 0
+    for show in data["shows"]:
+        waits = show["status"] == "window" and show.get("window") == "N/A"
+        cinema = show["status"] == "dated" and "cinema" in show.get("where", "")
+        if not (waits or cinema or show["status"] in ("window", "soon", "none")):
+            continue
+        before = json.dumps(show)
+        try:
+            if waits or cinema:
+                if show.get("movie"):
+                    movie(show, memory, today, notes)
+            else:
+                ref = show.get("tmdb") or refs.get(show["id"])
+                if not ref:
+                    try:
+                        ref = covers.find(show)
+                    except SystemExit as e:
+                        raise RuntimeError(str(e)) from None
+                    if ref:
+                        refs[show["id"]] = ref
+                if ref:
+                    first_date(show, ref, today, notes)
+                else:
+                    missing.append(show["id"])
+        except (RuntimeError, KeyError, TypeError, ValueError) as e:
+            show.clear()
+            show.update(json.loads(before))
+            notes.append(f"{show['title']}: TMDB check failed ({type(e).__name__}: {e}), page kept")
+        changed += json.dumps(show) != before
+        time.sleep(PAUSE / 10)
+    new["_unmatched"] = missing
+    return changed
+
 def run(data, seen, today):
     notes, new, changed = [], dict(seen), 0
     for show in data["shows"]:
@@ -143,6 +271,8 @@ def run(data, seen, today):
             notes.append(f"{show['title']}: check failed ({type(e).__name__}: {e}), dates kept")
         changed += json.dumps(show["dates"]) != before
         time.sleep(PAUSE)
+    if os.environ.get("TMDB_KEY"):
+        changed += with_tmdb(data, new, today, notes)
     return notes, new, changed
 
 PAUSE = 2.5

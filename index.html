@@ -44,6 +44,15 @@ h1 img{flex:none;width:1.45em;height:1.45em;aspect-ratio:1;border-radius:0}
 .find svg{position:absolute;left:14px;top:14px;width:20px;height:20px;fill:none;stroke:#6b4c47;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
 #clear{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;border-radius:6px;background:none;color:#190a08;padding:0;cursor:pointer}#clear svg{left:13px;top:13px;width:18px;height:18px;stroke:#190a08}
 #found{min-height:24px;margin:10px 0 14px;font-weight:700}
+#news{max-width:640px;margin:0 0 30px;padding:14px 16px 6px;border-radius:8px;background:light-dark(#b32114,#6f130b)}
+#news h2{font-size:19px;margin-bottom:4px}
+#news ul{list-style:none;margin:0;padding:0}
+#news li{padding:9px 0;line-height:1.35}#news li+li{border-top:1px solid #ffffff38}
+#news a{font-weight:900;text-decoration:underline;text-underline-offset:3px}
+#news time{float:right;margin-left:12px;font-size:14px}
+#news summary{color:#fff}#news details ul{border-top:1px solid #ffffff38}
+.dated>*,.wall>*{position:relative;scroll-margin-top:16px}
+.new{position:absolute;left:8px;top:8px;background:var(--sun);color:#190a08;font-weight:900;font-size:13px;line-height:1.3;padding:2px 8px;border-radius:4px}
 .dated{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
 .dated .n{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1;margin:12px 0 4px}
 .dated a:first-child .n{color:var(--sun)}
@@ -60,6 +69,7 @@ h1 img{flex:none;width:1.45em;height:1.45em;aspect-ratio:1;border-radius:0}
 <button id="clear" type="button" aria-label="Clear search" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
 </div>
 <p id="found" role="status"></p>
+<section id="news" aria-labelledby="newsh" hidden><h2 id="newsh">What’s new</h2><ul id="fresh"></ul><details id="olderbox" hidden><summary id="olderlabel"></summary><ul id="older"></ul></details></section>
 <div class="dated" id="dated"></div>
 </header>
 <style>
@@ -83,7 +93,7 @@ footer{background:var(--red);color:#fff}
 <section class="band"><h2>In the works, no date</h2><p class="sub">Officially announced, but without a year.</p><div class="wall" id="soon"></div></section>
 <section class="band quiet"><details><summary id="quiet">Shows with no news</summary><div id="none"></div></details></section>
 </main>
-<footer class="band"><p id="foot"></p><p id="credit">Episode dates are checked with <a href="https://anilist.co" target="_blank" rel="noopener" style="color:inherit">AniList</a> and <a href="https://www.tvmaze.com" target="_blank" rel="noopener" style="color:inherit">TVmaze</a>. Covers: <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
+<footer class="band"><p id="foot"></p><p id="credit">Episode dates are checked with <a href="https://anilist.co" target="_blank" rel="noopener" style="color:inherit">AniList</a> and <a href="https://www.tvmaze.com" target="_blank" rel="noopener" style="color:inherit">TVmaze</a>. Covers: <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. Streaming in Germany: JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -93,20 +103,22 @@ const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
 const left=d=>Math.round((day(d)-today)/864e5);
 const count=n=>n===0?'Today':n===1?'Tomorrow':n+' days';
 const long=s=>day(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const badge=s=>NEW[s.id]?`<span class="new">${esc(NEW[s.id])}</span>`:'';
 const pic=s=>s.cover?`<img src="covers/${esc(s.cover)}" alt="Cover of ${esc(s.title)}" width="720" height="1080" decoding="async">`:`<div class="tile" aria-hidden="true">${esc(s.title)}</div>`;
 const plain=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const text=s=>plain([s.title,s.next,s.window,s.where,s.n&&s.n.label,s.n&&day(s.n.date).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})].filter(Boolean).join(' '));
-const tag=s=>`data-t="${esc(text(s))}" data-n="${esc(plain(s.title).replace(/ /g,''))}"`;
+const NEW={};
+const tag=s=>`id="show-${esc(s.id)}" data-t="${esc(text(s))}" data-n="${esc(plain(s.title).replace(/ /g,''))}"`;
 const link=(s,h)=>/^https:\/\//.test(s.source||'')?`<a ${tag(s)} href="${esc(s.source)}" target="_blank" rel="noopener">${h}</a>`:`<div ${tag(s)}>${h}</div>`;
 const az=(a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base',numeric:true});
 const MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
 const per=s=>{const w=String(s.window||'').toLowerCase(),y=(w.match(/\d{4}/)||[])[0],m=MON.findIndex(n=>w.includes(n))+1,q=/spring/.test(w)?'05.5':/summer/.test(w)?'08.5':/fall|autumn/.test(w)?'11.5':'';
   return y&&m?y+'-'+String(m).padStart(2,'0'):y&&q?y+'-'+q:y&&w.trim()===y?y+'-99':String(s.sort||'9999').replace(/[a-z]$/,'')};
-const small=(s,w)=>link(s,`${pic(s)}${w?`<span class="w">${esc(w)}</span>`:''}<h3>${esc(s.title)}</h3><p class="s">${esc(s.next)}</p>`);
+const small=(s,w)=>link(s,`${pic(s)}${badge(s)}${w?`<span class="w">${esc(w)}</span>`:''}<h3>${esc(s.title)}</h3><p class="s">${esc(s.next)}</p>`);
 const q=$('q'),box=$('none').closest('details');let was=null;
 const search=()=>{
   const v=plain(q.value),words=v.split(' ').filter(Boolean),joined=v.replace(/ /g,''),on=words.length>0;
-  $('clear').hidden=!q.value;
+  $('clear').hidden=!q.value;$('news').hidden=on||!$('fresh').children.length;
   let n=0;
   for(const id of['dated','out','window','soon','none']){
     let k=0;
@@ -126,16 +138,28 @@ const search=()=>{
 q.addEventListener('input',search);
 q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur();if(e.key==='Escape'){q.value='';search()}});
 $('clear').addEventListener('click',()=>{q.value='';search();q.focus()});
-fetch('data.json').then(r=>r.json()).then(D=>{
+const ago=d=>{const n=-left(d);return n<=0?'Today':n===1?'Yesterday':day(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const news=(L,shown)=>{
+  const recent=L.filter(x=>left(x.on)>=-14);
+  const li=x=>`<li><time datetime="${esc(x.on)}">${ago(x.on)}</time>${shown.has(x.id)?`<a href="#show-${esc(x.id)}">${esc(x.title)}</a>`:`<b>${esc(x.title)}</b>`}<br>${esc(x.text)}</li>`;
+  $('fresh').innerHTML=recent.slice(0,3).map(li).join('');
+  $('older').innerHTML=recent.slice(3).map(li).join('');
+  $('olderbox').hidden=recent.length<4;$('olderlabel').textContent=`${recent.length-3} more`;
+};
+$('news').addEventListener('click',e=>{const a=e.target.closest('a');const c=a&&$(a.hash.slice(1));if(c&&box.contains(c))box.open=true});
+const get=f=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());
+Promise.all([get('data.json'),get('news.json').catch(()=>({items:[]}))]).then(([D,N])=>{
+  const L=Array.isArray(N.items)?N.items:[];
+  for(const x of L)if(left(x.on)>=-7&&!NEW[x.id])NEW[x.id]=x.tag;
   const dated=[],out=[];
   for(const s of D.shows.filter(s=>s.status==='dated')){
     const n=s.dates.slice().sort((a,b)=>a.date<b.date?-1:1).find(x=>left(x.date)>=0);
     n?dated.push({...s,n}):out.push(s);
   }
   dated.sort((a,b)=>a.n.date<b.n.date?-1:a.n.date>b.n.date?1:az(a,b));
-  $('dated').innerHTML=dated.map(s=>link(s,`${pic(s)}<span class="n">${count(left(s.n.date))}</span><p class="d">${long(s.n.date)}${s.n.time?', '+esc(s.n.time):''}</p><h3>${esc(s.title)}</h3><p class="s">${esc(s.n.label)}<br>${esc(s.where)}</p>`)).join('');
+  $('dated').innerHTML=dated.map(s=>link(s,`${pic(s)}${badge(s)}<span class="n">${count(left(s.n.date))}</span><p class="d">${long(s.n.date)}${s.n.time?', '+esc(s.n.time):''}</p><h3>${esc(s.title)}</h3><p class="s">${esc(s.n.label)}<br>${esc(s.where)}</p>`)).join('');
   const f=dated[0];
-  $('lead').textContent=f?`${dated.length} releases have a confirmed date. Next up: ${f.title}, ${long(f.n.date)}.`:'No confirmed dates right now.';
+  $('lead').textContent=f?`${dated.length} releases have a date. Next up: ${f.title}, ${long(f.n.date)}.`:'No confirmed dates right now.';
   $('out').innerHTML=out.map(s=>small(s)).join('');
   const by=k=>D.shows.filter(s=>s.status===k);
   $('window').innerHTML=by('window').sort((a,b)=>per(a)<per(b)?-1:per(a)>per(b)?1:az(a,b)).map(s=>small(s,s.window)).join('');
@@ -143,6 +167,7 @@ fetch('data.json').then(r=>r.json()).then(D=>{
   $('none').innerHTML=by('none').sort(az).map(s=>link(s,`${pic(s)}<div><h3>${esc(s.title)}</h3><p class="s">${esc(s.next)}</p></div>`)).join('');
   $('quiet').textContent=`${by('none').length} waiting for news`;
   $('foot').textContent=`Last checked ${long(D.updated)}. Dates are for Germany where one is known. Tap a show for its source.`;
+  news(L,new Set(D.shows.filter(s=>s.status!=='finished').map(s=>s.id)));
   search();
 }).catch(()=>{$('lead').textContent='The schedule could not be loaded. Reload the page to try again.'});
 }

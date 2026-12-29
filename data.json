@@ -309,7 +309,8 @@
      "label": "The Late Lady's Treasure",
      "time": null
     }
-   ]
+   ],
+   "movie": "movie/1566920"
   },
   {
    "id": "apothecary",
@@ -538,7 +539,8 @@
    "next": "Final movie, on streaming",
    "window": "N/A",
    "sort": "9999",
-   "source": "https://todaysscreening.com/rascal-does-not-dream-of-a-dear-friend-2026/"
+   "source": "https://todaysscreening.com/rascal-does-not-dream-of-a-dear-friend-2026/",
+   "movie": "movie/1553200"
   },
   {
    "id": "takopi",
@@ -548,7 +550,8 @@
    "next": "Recap movie with new scenes, on streaming",
    "window": "N/A",
    "sort": "9999",
-   "source": "https://www.anime2you.de/news/1042628/takopis-original-sin-film-starttermin/"
+   "source": "https://www.anime2you.de/news/1042628/takopis-original-sin-film-starttermin/",
+   "movie": "movie/1700953"
   },
   {
    "id": "rezero",

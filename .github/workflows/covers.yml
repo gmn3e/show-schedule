@@ -2,7 +2,7 @@ name: Add cover
 on:
   push:   # a show without a cover was added
     branches: [main]
-    paths: [data.json, covers.py, .github/workflows/covers.yml]
+    paths: [data.json, covers.py, news.py, .github/workflows/covers.yml]
   workflow_dispatch:   # the button: swap one cover by hand
     inputs:
       show:
@@ -29,15 +29,18 @@ jobs:
           TMDB_KEY: ${{ secrets.TMDB_KEY }}
           SHOW: ${{ inputs.show }}
           ADDRESS: ${{ inputs.address }}
-      - name: Save if a cover is new
+      - run: python3 news.py   # also if no cover was found
+        if: always()
+      - name: Save if a cover or a change is new
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data.json covers
+          git add data.json covers news.json page-state.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Add cover"
+          git commit -m "Cover and changes"
           git pull --rebase origin main
           git push origin HEAD:main
           gh api -X POST "repos/${{ github.repository }}/pages/builds"

@@ -18,11 +18,14 @@ jobs:
       - uses: actions/checkout@v5
       - shell: bash {0}
         run: python3 update.py > report.txt; code=$?; cat report.txt; exit $code
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+      - run: python3 news.py
       - name: Save if something changed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data.json seen.json
+          git add data.json seen.json news.json page-state.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

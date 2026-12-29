@@ -6,7 +6,6 @@ SHOW="Silo" ADDRESS="https://image.tmdb.org/t/p/original/....jpg" python3 covers
 A show can hold "tmdb": "tv/125988" or "movie/123". Without it, only an exact match of the title counts.
 """
 import io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
-from PIL import Image, ImageOps
 
 SIZE = (720, 1080)
 ADDRESS = re.compile(r"https://image\.tmdb\.org/t/p/(?:original|w\d+)/([A-Za-z0-9]+\.(?:jpg|jpeg|png))")
@@ -58,6 +57,7 @@ def poster(ref):
     return "https://image.tmdb.org/t/p/original" + got[0]["file_path"] if got else None
 
 def picture(address):
+    from PIL import Image, ImageOps
     if not ADDRESS.fullmatch(address):
         raise SystemExit("Only addresses like https://image.tmdb.org/t/p/original/name.jpg work.")
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(fetch(address)))).convert("RGB")
