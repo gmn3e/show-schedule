@@ -363,5 +363,47 @@
     0
    ]
   ]
- }
+ },
+ "_tmdb": {
+  "dandadan": "tv/240411",
+  "chainsaw": "tv/114410",
+  "rickmorty": "tv/60625",
+  "secretlevel": "tv/261579",
+  "frieren": "tv/209867",
+  "jjk": "tv/95479",
+  "spyfamily": "tv/120089",
+  "dungeon": "tv/207784",
+  "alya": "tv/235758",
+  "bocchi": "tv/119100",
+  "firefly": "tv/320909",
+  "witchhat": "tv/196950",
+  "daemons": "tv/260463",
+  "herox": "tv/272059",
+  "drstone": "tv/86031",
+  "kaguya": "tv/83121",
+  "lycoris": "tv/154494",
+  "pluribus": "tv/225171",
+  "vinland": "tv/88803",
+  "hells": "tv/117465",
+  "affection": "tv/230059",
+  "fragrant": "tv/271607",
+  "percy": "tv/103540",
+  "lanterns": "tv/95350",
+  "superman": "tv/125928",
+  "visionquest": "tv/213375",
+  "smoking": "tv/296286"
+ },
+ "_digital": {},
+ "_unmatched": [
+  "mushoku",
+  "elite",
+  "konosuba",
+  "rezero",
+  "demonslayer",
+  "dressup",
+  "zom100",
+  "tonikawa",
+  "foolnight",
+  "heavenly"
+ ]
 }
