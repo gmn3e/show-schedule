@@ -623,5 +623,17 @@
   "next": "Movie, on streaming",
   "where": "",
   "dates": {}
+ },
+ "spiderverse": {
+  "status": "dated",
+  "window": null,
+  "next": "Movie",
+  "where": "German cinemas",
+  "dates": {
+   "Movie": [
+    "2027-06-17",
+    null
+   ]
+  }
  }
 }
