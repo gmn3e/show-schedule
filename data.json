@@ -794,6 +794,18 @@
    "source": "https://www.macworld.com/article/3200529/apple-teases-severance-season-3-in-cryptic-tweet.html",
    "next": "Season 3, in production",
    "tmdb": "tv/95396"
+  },
+  {
+   "id": "wildwood",
+   "title": "Wildwood",
+   "cover": null,
+   "status": "window",
+   "source": "https://www.kino.de/news/ein-absolut-fantastisches-erlebnis-wann-erscheint-wildwood-im-stream--01M77PYBY6A76M220672Y9M35A",
+   "next": "Movie, on streaming",
+   "window": "N/A",
+   "sort": "9999",
+   "tmdb": "movie/791523",
+   "movie": "movie/791523"
   }
  ]
 }
