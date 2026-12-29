@@ -153,13 +153,12 @@ try{const v=JSON.parse(localStorage.getItem('cleared'));if(Array.isArray(v))gone
 $('wipe').addEventListener('click',()=>{
   try{localStorage.setItem('cleared',JSON.stringify(all.map(mark)))}catch{}
   $('fresh').innerHTML='';$('news').hidden=true;$('news').open=false;
-  for(const e of document.querySelectorAll('.new'))e.remove();
   $('found').textContent='Changes cleared';
 });
 const get=f=>fetch(f,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());
 Promise.all([get('data.json'),get('news.json').catch(()=>({items:[]}))]).then(([D,N])=>{
   all=Array.isArray(N.items)?N.items:[];const L=all.filter(x=>!gone.includes(mark(x)));
-  for(const x of L)if(left(x.on)>=-7&&!NEW[x.id])NEW[x.id]=x.tag;
+  for(const x of all)if(left(x.on)>=-14&&!NEW[x.id])NEW[x.id]=x.tag;
   const dated=[],out=[];
   for(const s of D.shows.filter(s=>s.status==='dated')){
     const n=s.dates.slice().sort((a,b)=>a.date<b.date?-1:1).find(x=>left(x.date)>=0);
