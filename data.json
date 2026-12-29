@@ -1,0 +1,783 @@
+{
+ "updated": "2026-12-27",
+ "shows": [
+  {
+   "id": "sekiro",
+   "title": "Sekiro: No Defeat",
+   "cover": "sekiro.jpg",
+   "status": "dated",
+   "where": "Crunchyroll",
+   "source": "https://animeartmagazine.com/sekiro-no-defeat-tv-anime-january-6-main-trailer/",
+   "next": "Episode 1",
+   "dates": [
+    {
+     "date": "2027-01-06",
+     "label": "Episode 1",
+     "time": null
+    },
+    {
+     "date": "2027-01-13",
+     "label": "Episode 2",
+     "time": null
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Episode 3",
+     "time": null
+    },
+    {
+     "date": "2027-01-27",
+     "label": "Episode 4",
+     "time": null
+    },
+    {
+     "date": "2027-02-03",
+     "label": "Episode 5",
+     "time": null
+    },
+    {
+     "date": "2027-02-10",
+     "label": "Episode 6",
+     "time": null
+    },
+    {
+     "date": "2027-02-17",
+     "label": "Episode 7",
+     "time": null
+    },
+    {
+     "date": "2027-02-24",
+     "label": "Episode 8, finale",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "guy",
+   "title": "The Guy She Was Interested In Wasn't a Guy at All",
+   "cover": "guy.jpg",
+   "status": "dated",
+   "where": "Crunchyroll",
+   "source": "https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll",
+   "next": "Episode 1",
+   "dates": [
+    {
+     "date": "2027-01-08",
+     "label": "Episode 1",
+     "time": null
+    },
+    {
+     "date": "2027-01-15",
+     "label": "Episode 2",
+     "time": null
+    },
+    {
+     "date": "2027-01-22",
+     "label": "Episode 3",
+     "time": null
+    },
+    {
+     "date": "2027-01-29",
+     "label": "Episode 4",
+     "time": null
+    },
+    {
+     "date": "2027-02-05",
+     "label": "Episode 5",
+     "time": null
+    },
+    {
+     "date": "2027-02-12",
+     "label": "Episode 6",
+     "time": null
+    },
+    {
+     "date": "2027-02-19",
+     "label": "Episode 7",
+     "time": null
+    },
+    {
+     "date": "2027-02-26",
+     "label": "Episode 8",
+     "time": null
+    },
+    {
+     "date": "2027-03-05",
+     "label": "Episode 9",
+     "time": null
+    },
+    {
+     "date": "2027-03-12",
+     "label": "Episode 10",
+     "time": null
+    },
+    {
+     "date": "2027-03-19",
+     "label": "Episode 11",
+     "time": null
+    },
+    {
+     "date": "2027-03-26",
+     "label": "Episode 12, finale",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "mashle",
+   "title": "Mashle: Magic and Muscles",
+   "cover": "mashle.jpg",
+   "status": "dated",
+   "where": "Crunchyroll",
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/20/mashle-magic-and-muscles-season-3-anime-trailer-2-opening-ending-theme-song",
+   "next": "Season 3 premiere",
+   "dates": [
+    {
+     "date": "2027-01-09",
+     "label": "Season 3 premiere",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "spicewolf",
+   "title": "Spice and Wolf",
+   "cover": "spicewolf.jpg",
+   "status": "dated",
+   "where": "Crunchyroll",
+   "source": "https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll",
+   "next": "Season 2 premiere",
+   "dates": [
+    {
+     "date": "2027-01-13",
+     "label": "Season 2 premiere",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "threebody",
+   "title": "3 Body Problem",
+   "cover": "threebody.jpg",
+   "status": "dated",
+   "where": "Netflix",
+   "source": "https://deadline.com/2026/11/3-body-problem-season-2-release-date-netflix-1237225311/",
+   "next": "Season 2, episodes 1–6",
+   "dates": [
+    {
+     "date": "2027-01-14",
+     "label": "Season 2, episodes 1–6",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "mysteries",
+   "title": "Lord of Mysteries",
+   "cover": "mysteries.jpg",
+   "status": "dated",
+   "where": "Crunchyroll",
+   "source": "https://furansujapon.com/en/lord-of-mysteries-season-2-release-date/",
+   "next": "Season 2, episodes 1–2",
+   "dates": [
+    {
+     "date": "2027-01-16",
+     "label": "Season 2, episodes 1–2",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "blueeye",
+   "title": "Blue Eye Samurai",
+   "cover": "blueeye.jpg",
+   "status": "dated",
+   "where": "Netflix",
+   "source": "https://deadline.com/2026/11/blue-eye-samurai-season-2-release-date-netflix-1237212165/",
+   "next": "Season 2, episodes 1–6",
+   "dates": [
+    {
+     "date": "2027-01-19",
+     "label": "Season 2, episodes 1–6",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "cse",
+   "title": "Common Side Effects",
+   "cover": "cse.jpg",
+   "status": "dated",
+   "where": "HBO Max",
+   "source": "https://www.comicbasics.com/common-side-effects-first-teaser-is-here-with-a-release-date-set-on-adult-swim/",
+   "next": "Season 2 premiere",
+   "dates": [
+    {
+     "date": "2027-01-25",
+     "label": "Season 2 premiere",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "onepiece",
+   "title": "The One Piece",
+   "cover": "onepiece.jpg",
+   "status": "dated",
+   "where": "Netflix",
+   "source": "https://www.whats-on-netflix.com/news/anime/the-one-piece-trailer-english-dub-cast/",
+   "next": "Season 1, episodes 1–7",
+   "dates": [
+    {
+     "date": "2027-02-04",
+     "label": "Season 1, episodes 1–7",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "invincible",
+   "title": "Invincible",
+   "cover": "invincible.jpg",
+   "status": "dated",
+   "where": "Prime Video",
+   "source": "https://www.aboutamazon.com/news/entertainment/invincible-prime-video",
+   "next": "Season 5 premiere",
+   "dates": [
+    {
+     "date": "2027-02-17",
+     "label": "Season 5 premiere",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "knight",
+   "title": "A Knight of the Seven Kingdoms",
+   "cover": "knight.jpg",
+   "status": "dated",
+   "where": "HBO Max",
+   "source": "https://www.wunschliste.de/tvnews/m/a-knight-of-the-seven-kingdoms-an-diesem-tag-startet-staffel-2-des-game-of-thrones-prequels",
+   "next": "Season 2, episode 1",
+   "dates": [
+    {
+     "date": "2027-02-22",
+     "label": "Season 2, episode 1",
+     "time": "03:00"
+    },
+    {
+     "date": "2027-03-01",
+     "label": "Season 2, episode 2",
+     "time": "03:00"
+    },
+    {
+     "date": "2027-03-08",
+     "label": "Season 2, episode 3",
+     "time": "03:00"
+    },
+    {
+     "date": "2027-03-15",
+     "label": "Season 2, episode 4",
+     "time": "03:00"
+    },
+    {
+     "date": "2027-03-22",
+     "label": "Season 2, episode 5",
+     "time": "03:00"
+    },
+    {
+     "date": "2027-03-29",
+     "label": "Season 2, episode 6",
+     "time": "03:00"
+    }
+   ]
+  },
+  {
+   "id": "apothecary-movie",
+   "title": "The Apothecary Diaries movie",
+   "cover": "apothecary-movie.jpg",
+   "status": "dated",
+   "where": "German cinemas",
+   "source": "https://www.anime2you.de/news/1083003/tagebuecher-der-apothekerin-film-kinostart/",
+   "next": "The Late Lady's Treasure",
+   "dates": [
+    {
+     "date": "2027-03-30",
+     "label": "The Late Lady's Treasure",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "apothecary",
+   "title": "The Apothecary Diaries",
+   "cover": "apothecary.jpg",
+   "status": "dated",
+   "where": "Crunchyroll, Japanese date",
+   "source": "https://www.animenewsnetwork.com/news/2026-12-18/the-apothecary-diaries-season-3-anime-2nd-part-premieres-on-april-2/.244983",
+   "next": "Season 3, part 2",
+   "dates": [
+    {
+     "date": "2027-04-02",
+     "label": "Season 3, part 2",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "kagurabachi",
+   "title": "Kagurabachi",
+   "cover": "kagurabachi.jpg",
+   "status": "dated",
+   "where": "Crunchyroll",
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/19/kagurabachi-anime-april-3-2027-premiere-new-trailer-visual-cast",
+   "next": "Series premiere",
+   "dates": [
+    {
+     "date": "2027-04-03",
+     "label": "Series premiere",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "sevenhavens",
+   "title": "Avatar: Seven Havens",
+   "cover": "sevenhavens.jpg",
+   "status": "dated",
+   "where": "Paramount+",
+   "source": "https://www.tvline.com/2315482/avatar-seven-havens-book-2-release-date-paramount-plus/",
+   "next": "Book 2, episodes 1–3",
+   "dates": [
+    {
+     "date": "2027-05-21",
+     "label": "Book 2, episodes 1–3",
+     "time": null
+    },
+    {
+     "date": "2027-05-28",
+     "label": "Book 2, episodes 4–6",
+     "time": null
+    },
+    {
+     "date": "2027-06-04",
+     "label": "Book 2, episodes 7–9",
+     "time": null
+    },
+    {
+     "date": "2027-06-11",
+     "label": "Book 2, episodes 10–13",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "silo",
+   "title": "Silo",
+   "cover": "silo.jpg",
+   "status": "dated",
+   "where": "Apple TV",
+   "source": "https://www.apple.com/tv-pr/news/2026/09/apple-tvs-global-hit-drama-silo-to-return-for-fourth-and-final-season-on-july-9-2027/",
+   "next": "Season 4 premiere",
+   "dates": [
+    {
+     "date": "2027-07-09",
+     "label": "Season 4 premiere",
+     "time": null
+    }
+   ]
+  },
+  {
+   "id": "dandadan",
+   "title": "Dan Da Dan",
+   "cover": "dandadan.jpg",
+   "status": "window",
+   "next": "Season 3, then a movie in 2028",
+   "window": "July 2027",
+   "sort": "2027-07",
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/20/dandadan-season-3-anime-july-2027-movie-2028-teaser-visuals"
+  },
+  {
+   "id": "chainsaw",
+   "title": "Chainsaw Man",
+   "cover": "chainsaw.jpg",
+   "status": "window",
+   "next": "Assassins Arc",
+   "window": "Summer 2027",
+   "sort": "2027-08.5",
+   "source": "https://www.shonencorner.com/anime/jump-festa/"
+  },
+  {
+   "id": "rickmorty",
+   "title": "Rick and Morty",
+   "cover": "rickmorty.jpg",
+   "status": "window",
+   "next": "Season 10",
+   "window": "Summer 2027",
+   "sort": "2027-08.5",
+   "source": "https://bleedingcool.com/tv/rick-and-morty-season-10-tracking-for-summer-2027-harmon-marder/"
+  },
+  {
+   "id": "secretlevel",
+   "title": "Secret Level",
+   "cover": "secretlevel.jpg",
+   "status": "window",
+   "next": "Season 2",
+   "window": "Summer 2027",
+   "sort": "2027-08.5",
+   "source": "https://press.amazonmgmstudios.com/us/en/original-series/secret-level/2"
+  },
+  {
+   "id": "frieren",
+   "title": "Frieren: Beyond Journey's End",
+   "cover": "frieren.jpg",
+   "status": "window",
+   "next": "Season 3",
+   "window": "October 2027",
+   "sort": "2027-10",
+   "source": "https://en.wikipedia.org/wiki/2027_in_anime"
+  },
+  {
+   "id": "jjk",
+   "title": "Jujutsu Kaisen",
+   "cover": "jjk.jpg",
+   "status": "window",
+   "next": "Season 4, The Culling Game part 2",
+   "window": "October 2027",
+   "sort": "2027-10",
+   "source": "https://www.shonencorner.com/anime/jump-festa/"
+  },
+  {
+   "id": "spyfamily",
+   "title": "Spy x Family",
+   "cover": "spyfamily.jpg",
+   "status": "window",
+   "next": "Season 4, then a movie",
+   "window": "October 2027",
+   "sort": "2027-10",
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/20/spy-x-family-anime-season-4-october-2027-movie-2-winter-2027-release"
+  },
+  {
+   "id": "dungeon",
+   "title": "Delicious in Dungeon",
+   "cover": "dungeon.jpg",
+   "status": "window",
+   "next": "Season 2",
+   "window": "October 2027",
+   "sort": "2027-10",
+   "source": "https://media.netflix.com/en/only-on-netflix/81564899"
+  },
+  {
+   "id": "mushoku",
+   "title": "Mushoku Tensei",
+   "cover": "mushoku.jpg",
+   "status": "window",
+   "next": "Season 3, part 2",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://www.crunchyroll.com/news/latest/2026/9/28/mushoku-tensei-jobless-reincarnation-season-3-cour2-anime-premiere-2027"
+  },
+  {
+   "id": "alya",
+   "title": "Alya Sometimes Hides Her Feelings in Russian",
+   "cover": "alya.jpg",
+   "status": "window",
+   "next": "Season 2",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://www.crunchyroll.com/news/latest/2026/9/20/alya-sometimes-hides-her-feelings-in-russian-season-2-anime-teaser-trailer"
+  },
+  {
+   "id": "elite",
+   "title": "Classroom of the Elite",
+   "cover": "elite.jpg",
+   "status": "window",
+   "next": "Season 5, part 1",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://www.crunchyroll.com/news/latest/2026/11/22/classroom-of-the-elite-season-5-part-1-anime-2027-premiere-teaser-trailer-visual"
+  },
+  {
+   "id": "bocchi",
+   "title": "Bocchi the Rock!",
+   "cover": "bocchi.jpg",
+   "status": "window",
+   "next": "Prequel movie, season 2 later",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://comicbook.com/anime/news/after-5-years-a-fan-favorite-anime-to-return-with-new-movie-ahead-of-season-2/"
+  },
+  {
+   "id": "firefly",
+   "title": "Firefly Wedding",
+   "cover": "firefly.jpg",
+   "status": "window",
+   "next": "Season 2",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://www.crunchyroll.com/news/latest/2026/12/25/firefly-wedding-season-2-anime-announced-for-2027"
+  },
+  {
+   "id": "konosuba",
+   "title": "KonoSuba",
+   "cover": "konosuba.jpg",
+   "status": "window",
+   "next": "Season 4",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://www.crunchyroll.com/news/latest/2026/7/26/konosuba-gods-blessing-on-this-wonderful-world-season-4-anime-2027-release-date-teaser-visual-staff"
+  },
+  {
+   "id": "rascal",
+   "title": "Rascal Does Not Dream",
+   "cover": "rascal.jpg",
+   "status": "window",
+   "next": "Final movie, on streaming",
+   "window": "N/A",
+   "sort": "9999",
+   "source": "https://todaysscreening.com/rascal-does-not-dream-of-a-dear-friend-2026/"
+  },
+  {
+   "id": "takopi",
+   "title": "Takopi's Original Sin",
+   "cover": "takopi.jpg",
+   "status": "window",
+   "next": "Recap movie with new scenes, on streaming",
+   "window": "N/A",
+   "sort": "9999",
+   "source": "https://www.anime2you.de/news/1042628/takopis-original-sin-film-starttermin/"
+  },
+  {
+   "id": "rezero",
+   "title": "Re:ZERO",
+   "cover": "rezero.jpg",
+   "status": "soon",
+   "next": "Season 5",
+   "source": "https://weekend-anime.jp/en/rezero-season-5-confirmed-en/"
+  },
+  {
+   "id": "witchhat",
+   "title": "Witch Hat Atelier",
+   "cover": "witchhat.jpg",
+   "status": "soon",
+   "next": "Season 2",
+   "source": "https://otakuapex.com/status/witch-hat-atelier-season-2/"
+  },
+  {
+   "id": "daemons",
+   "title": "Daemons of the Shadow Realm",
+   "cover": "daemons.jpg",
+   "status": "soon",
+   "next": "Season 2",
+   "source": "https://www.crunchyroll.com/news/latest/2026/9/19/daemons-of-the-shadow-realm-season-2-anime-announced"
+  },
+  {
+   "id": "demonslayer",
+   "title": "Demon Slayer",
+   "cover": "demonslayer.jpg",
+   "status": "soon",
+   "next": "Infinity Castle part 2, movie",
+   "source": "https://furansujapon.com/en/demon-slayer-infinity-castle-part-2-release-date/"
+  },
+  {
+   "id": "herox",
+   "title": "To Be Hero X",
+   "cover": "herox.jpg",
+   "status": "soon",
+   "next": "Season 2",
+   "source": "https://www.businessupturn.com/entertainment/anime/to-be-hero-x-season-2-release-date-updates-cast-news-and-plot-details-everything-we-know-so-far/"
+  },
+  {
+   "id": "drstone",
+   "title": "Dr. STONE",
+   "cover": "drstone.jpg",
+   "status": "soon",
+   "next": "Terraforming, sequel anime",
+   "source": "https://donotaku.com/en/news/dr-stone-terraforming-anime-sequel-announced"
+  },
+  {
+   "id": "kaguya",
+   "title": "Kaguya-sama: Love is War",
+   "cover": "kaguya.jpg",
+   "status": "soon",
+   "next": "The Final Chapter, movie",
+   "source": "https://en.wikipedia.org/wiki/Kaguya-sama:_Love_Is_War_(TV_series)"
+  },
+  {
+   "id": "lycoris",
+   "title": "Lycoris Recoil",
+   "cover": "lycoris.jpg",
+   "status": "soon",
+   "next": "New anime project, format unknown",
+   "source": "https://www.anitoonsplus.com/2026/09/lycoris-recoil-new-animation-project.html"
+  },
+  {
+   "id": "pluribus",
+   "title": "Pluribus",
+   "cover": "pluribus.jpg",
+   "status": "soon",
+   "next": "Season 2, filming now",
+   "source": "https://screenrant.com/pluribus-season-2-first-look-apple-tv/"
+  },
+  {
+   "id": "vinland",
+   "title": "Vinland Saga",
+   "cover": "vinland.jpg",
+   "status": "none",
+   "next": "Season 3 not in progress",
+   "source": "https://kotaku.com/vinland-sagas-creator-has-no-good-news-on-season-3-the-project-is-not-currently-in-progress-2000749374"
+  },
+  {
+   "id": "hells",
+   "title": "Hell's Paradise",
+   "cover": "hells.jpg",
+   "status": "none",
+   "next": "No season 3 yet",
+   "source": "https://animeupdates.com/buzz/hells-paradise-season-3-status"
+  },
+  {
+   "id": "dressup",
+   "title": "My Dress-Up Darling",
+   "cover": "dressup.jpg",
+   "status": "none",
+   "next": "No season 3 yet",
+   "source": "https://animenextseason.com/my-dress-up-darling-season-3/"
+  },
+  {
+   "id": "affection",
+   "title": "A Sign of Affection",
+   "cover": "affection.jpg",
+   "status": "none",
+   "next": "No season 2 yet",
+   "source": "https://amigurumiche.com/a-sign-of-affection-anime/"
+  },
+  {
+   "id": "fragrant",
+   "title": "The Fragrant Flower Blooms with Dignity",
+   "cover": "fragrant.jpg",
+   "status": "none",
+   "next": "No season 2 yet",
+   "source": "https://www.animesparks.blog/blog/the-fragrant-flower-blooms-with-dignity-season-2"
+  },
+  {
+   "id": "zom100",
+   "title": "Zom 100",
+   "cover": "zom100.jpg",
+   "status": "none",
+   "next": "No season 2 yet",
+   "source": "https://www.cbr.com/zom-100-leaves-netflix/"
+  },
+  {
+   "id": "percy",
+   "title": "Percy Jackson and the Olympians",
+   "cover": "percy.jpg",
+   "status": "none",
+   "next": "Season 4 not renewed yet",
+   "source": "https://www.forbes.com/sites/monicamercuri/2026/12/11/percy-jackson-season-4-faces-an-uncertain-future-after-season-3-ends-on-a-cliffhanger/"
+  },
+  {
+   "id": "lanterns",
+   "title": "Lanterns",
+   "cover": "lanterns.jpg",
+   "status": "none",
+   "next": "Season 2 not renewed yet",
+   "source": "https://www.fanbolt.com/185054/lanterns-season-2/"
+  },
+  {
+   "id": "superman",
+   "title": "My Adventures with Superman",
+   "cover": "superman.jpg",
+   "status": "none",
+   "next": "Season 4 not renewed yet",
+   "source": "https://bleedingcool.com/tv/my-adventures-with-superman-jake-wyatt-offers-latest-season-4-update/"
+  },
+  {
+   "id": "visionquest",
+   "title": "VisionQuest",
+   "cover": "visionquest.jpg",
+   "status": "none",
+   "next": "No season 2 announced",
+   "source": "https://www.9to5marvel.com/will-there-be-visionquest-season-2/"
+  },
+  {
+   "id": "franxx",
+   "title": "Darling in the FRANXX",
+   "cover": "franxx.jpg",
+   "status": "finished",
+   "next": "Anime finished",
+   "source": null
+  },
+  {
+   "id": "aot",
+   "title": "Attack on Titan",
+   "cover": "aot.jpg",
+   "status": "finished",
+   "next": "Anime finished",
+   "source": null
+  },
+  {
+   "id": "nier",
+   "title": "NieR:Automata Ver1.1a",
+   "cover": "nier.jpg",
+   "status": "finished",
+   "next": "Anime finished",
+   "source": null
+  },
+  {
+   "id": "horimiya",
+   "title": "Horimiya",
+   "cover": "horimiya.jpg",
+   "status": "finished",
+   "next": "Anime finished",
+   "source": null
+  },
+  {
+   "id": "deathnote",
+   "title": "Death Note",
+   "cover": "deathnote.jpg",
+   "status": "finished",
+   "next": "Anime finished",
+   "source": null
+  },
+  {
+   "id": "tonikawa",
+   "title": "TONIKAWA",
+   "cover": "tonikawa.jpg",
+   "status": "none",
+   "next": "No news found",
+   "source": null
+  },
+  {
+   "id": "foolnight",
+   "title": "Fool Night",
+   "cover": "foolnight.jpg",
+   "status": "none",
+   "next": "No season 2 yet",
+   "source": "https://www.whats-on-netflix.com/news/anime/fool-night-season-2-netflix-renewal-status/"
+  },
+  {
+   "id": "heavenly",
+   "title": "Heavenly Delusion",
+   "cover": "heavenly.jpg",
+   "status": "none",
+   "next": "No season 2 yet",
+   "source": "https://anisaki.hatenadiary.com/entry/tengoku-daimakyo-season2"
+  },
+  {
+   "id": "smoking",
+   "title": "Smoking Behind the Supermarket with You",
+   "cover": "smoking.jpg",
+   "status": "none",
+   "next": "No season 2 yet",
+   "source": "https://wasabipop.com/article/smoking-behind-supermarket-with-you-season-1-finale/"
+  },
+  {
+   "id": "gnosia",
+   "title": "GNOSIA",
+   "cover": "gnosia.jpg",
+   "status": "finished",
+   "next": "Anime finished",
+   "source": null
+  }
+ ]
+}
