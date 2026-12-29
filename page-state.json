@@ -609,5 +609,12 @@
   "next": "Anime finished",
   "where": "",
   "dates": {}
+ },
+ "severance": {
+  "status": "soon",
+  "window": null,
+  "next": "Season 3, in production",
+  "where": "",
+  "dates": {}
  }
 }
