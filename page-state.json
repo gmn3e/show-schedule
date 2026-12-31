@@ -603,6 +603,18 @@
   "where": "",
   "dates": {}
  },
+ "smoking-manga": {
+  "status": "dated",
+  "window": null,
+  "next": "Chapter 68.2",
+  "where": "Manga UP!",
+  "dates": {
+   "Chapter 68.2": [
+    "2027-01-02",
+    null
+   ]
+  }
+ },
  "gnosia": {
   "status": "finished",
   "window": null,
