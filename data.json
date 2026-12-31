@@ -839,6 +839,24 @@
    "about": "Sasaki, a worn-out office worker in his forties, has one bright spot: the friendly cashier at his supermarket. Behind the store he starts sharing smoke breaks with the cool, teasing Tayama. He doesn't notice who she is. Quiet and grown-up."
   },
   {
+   "id": "smoking-manga",
+   "title": "Smoking Behind the Supermarket with You (manga)",
+   "short": "Smoking Behind (manga)",
+   "cover": "smoking.jpg",
+   "status": "dated",
+   "next": "Chapter 68.2",
+   "source": "https://global.manga-up.com/manga/261",
+   "where": "Manga UP!",
+   "dates": [
+    {
+     "date": "2027-01-02",
+     "label": "Chapter 68.2",
+     "time": null
+    }
+   ],
+   "about": "The manga by Jinushi that the anime is based on. Sasaki, a worn-out office worker in his forties, shares smoke breaks behind his supermarket with the teasing Tayama. It's still running, and Manga UP! splits each chapter into two or three parts."
+  },
+  {
    "id": "gnosia",
    "title": "GNOSIA",
    "cover": "gnosia.jpg",

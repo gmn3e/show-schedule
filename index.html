@@ -178,7 +178,7 @@ const row=(x,next)=>{const n=left(x.date);
 const plan=s=>{
   if(s.status==='dated'){
     const L=s.dates.slice().sort((a,b)=>a.date<b.date?-1:1),next=L.find(x=>left(x.date)>=0),last=L[L.length-1].label;
-    const more=L.length===1&&/premiere|part \d|episode \d+$/i.test(last)?'Later episodes show up here once their dates are known.':'';
+    const more=L.length===1&&/premiere|part \d|(episode|chapter) [\d.]+$/i.test(last)?`Later ${/chapter/i.test(last)?'chapters':'episodes'} show up here once their dates are known.`:'';
     return `<ul class="plan">${L.map(x=>row(x,next)).join('')}</ul>${more?`<p class="note">${more}</p>`:''}`;
   }
   if(s.window==='N/A')return `<p>It has been in cinemas, but can’t be streamed yet. There is no streaming date so far.</p>`;
