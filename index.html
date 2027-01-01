@@ -113,11 +113,21 @@ a,button,summary{transition:opacity .12s}a:active,button:active,summary:active{o
 .plan em{grid-column:1/-1;font-style:normal;font-weight:700;font-size:14px}
 .body .note{color:var(--soft);margin-top:10px;font-size:15px}
 .go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:20px;padding:8px 16px;border-radius:8px;background:light-dark(#d42a1c,#b32114);color:#fff;font-weight:900;text-align:center}
+.zoom{position:relative;display:block;width:100%;padding:0;border:0;border-radius:6px;background:none;color:inherit;font:inherit;cursor:zoom-in}
+.zoom svg{position:absolute;right:6px;bottom:6px;width:28px;height:28px;padding:7px;border-radius:99px;background:#190a08b8;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.zoom:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e0403;overflow:hidden;cursor:zoom-out}
+#full::backdrop{background:#0e0403}#full[open]{animation:in .18s ease-out}@keyframes in{from{opacity:0}}
+#art{width:100%;height:100%}#full img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}
+#unfull{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border:0;border-radius:99px;background:#190a08b8;cursor:pointer}
+#unfull svg{display:block;width:18px;height:18px;margin:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+#unfull:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media(min-width:900px) and (min-height:520px){
 #card{--h:min(780px,calc(100vh - 64px));width:fit-content;max-width:calc(100vw - 48px);overflow:hidden}
 #inner{display:grid;grid-template:auto minmax(0,1fr)/calc(var(--h)*2/3) minmax(340px,460px);height:var(--h)}
 #inner .head{display:contents}
-#inner .head>img,#inner .head>.tile{grid-row:1/3;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+#inner .zoom img{height:100%;border-radius:0}#inner .zoom svg{display:none}
+#inner .head>img,#inner .head>.zoom,#inner .head>.tile{grid-row:1/3;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
 #inner .head>div:last-child{background:var(--red);color:#fff;padding:64px 28px 22px}
 #inner .head h2{font-size:30px}
 #inner .body{overflow:auto;overscroll-behavior:contain;padding:22px 28px 28px}
@@ -133,6 +143,7 @@ a,button,summary{transition:opacity .12s}a:active,button:active,summary:active{o
 </main>
 <footer class="band"><p id="foot"></p><p id="credit">Episode dates are checked with <a href="https://anilist.co" target="_blank" rel="noopener" style="color:inherit">AniList</a> and <a href="https://www.tvmaze.com" target="_blank" rel="noopener" style="color:inherit">TVmaze</a>. Covers: <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. Streaming in Germany: JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
 <dialog id="card" aria-labelledby="cardh"><button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div id="inner" tabindex="-1" autofocus></div></dialog>
+<dialog id="full" aria-label="Cover"><div id="art"></div><button id="unfull" type="button" aria-label="Close cover"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -201,7 +212,8 @@ const plan=s=>{
 };
 const fill=s=>{
   const src=/^https:\/\//.test(s.source||'')?new URL(s.source):null;
-  $('inner').innerHTML=`<div class="head">${pic(s)}<div><h2 id="cardh">${esc(s.title)}</h2>${s.where?`<p>${esc(s.where)}</p>`:''}</div></div><div class="body">${s.about?`<p>${esc(s.about)}</p>`:''}<h3>Schedule</h3>${plan(s)}${src?`<a class="go" href="${esc(src.href)}" target="_blank" rel="noopener">Source: ${esc(src.hostname.replace(/^www\./,''))}</a>`:''}</div>`;
+  const cover=s.cover&&!matchMedia('(min-width:900px) and (min-height:520px)').matches?`<button class="zoom" type="button" aria-label="Show the cover of ${esc(s.title)} in full screen">${pic(s)}<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 1H13v4.500M13 1L8.300 5.700M5.500 13H1V8.500M1 13l4.700-4.700"/></svg></button>`:pic(s);
+  $('inner').innerHTML=`<div class="head">${cover}<div><h2 id="cardh">${esc(s.title)}</h2>${s.where?`<p>${esc(s.where)}</p>`:''}</div></div><div class="body">${s.about?`<p>${esc(s.about)}</p>`:''}<h3>Schedule</h3>${plan(s)}${src?`<a class="go" href="${esc(src.href)}" target="_blank" rel="noopener">Source: ${esc(src.hostname.replace(/^www\./,''))}</a>`:''}</div>`;
 };
 let pushed=false;
 const open=(id,push)=>{
@@ -213,7 +225,17 @@ const open=(id,push)=>{
 const home=()=>history.replaceState(null,'',location.pathname+location.search);
 const shut=()=>{if(pushed)history.back();else{card.close();home()}};
 const follow=()=>{const m=location.hash.match(/^#show-(.+)$/);if(!m||!open(decodeURIComponent(m[1]),false)){pushed=false;if(card.open)card.close()}};
-addEventListener('popstate',()=>{pushed=false;follow()});
+// The cover in full screen, on phones. It has its own step in the history, so Back returns to the card.
+const full=$('full');let big=0;   // 1 open, 2 closing
+const unfull=()=>{if(big===1){big=2;history.back()}};
+card.addEventListener('click',e=>{
+  const z=e.target.closest('.zoom');if(!z||big)return;
+  $('art').replaceChildren(z.querySelector('img').cloneNode());full.showModal();big=1;history.pushState(null,'',location.href);
+});
+full.addEventListener('click',unfull);
+full.addEventListener('cancel',e=>{e.preventDefault();unfull()});
+full.addEventListener('close',unfull);
+addEventListener('popstate',()=>{if(big){big=0;if(full.open)full.close();return}pushed=false;follow()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#show-"]');
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
