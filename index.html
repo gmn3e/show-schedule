@@ -116,12 +116,12 @@ a,button,summary{transition:opacity .12s}a:active,button:active,summary:active{o
 .zoom{position:relative;display:block;width:100%;padding:0;border:0;border-radius:6px;background:none;color:inherit;font:inherit;cursor:zoom-in}
 .zoom svg{position:absolute;right:6px;bottom:6px;width:28px;height:28px;padding:7px;border-radius:99px;background:#190a08b8;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .zoom:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-#full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0e0403;overflow:hidden;cursor:zoom-out}
-#full::backdrop{background:#0e0403}#full[open]{animation:in .18s ease-out}@keyframes in{from{opacity:0}}
-#art{width:100%;height:100%}#full img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}
-#unfull{position:absolute;top:10px;right:10px;width:44px;height:44px;padding:0;border:0;border-radius:99px;background:#190a08b8;cursor:pointer}
-#unfull svg{display:block;width:18px;height:18px;margin:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
-#unfull:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#art{display:none}
+#card.big{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;box-shadow:none;background:#0e0403;overflow:hidden;cursor:zoom-out}
+#card.big #inner{display:none}#card.big #art{display:block;width:100%;height:100%}
+#art img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}
+#card.big #shut{position:absolute;float:none;top:10px;right:10px;margin:0}
+#card.big #shut:focus-visible{outline-color:var(--sun)}
 @media(min-width:900px) and (min-height:520px){
 #card{--h:min(780px,calc(100vh - 64px));width:fit-content;max-width:calc(100vw - 48px);overflow:hidden}
 #inner{display:grid;grid-template:auto minmax(0,1fr)/calc(var(--h)*2/3) minmax(340px,460px);height:var(--h)}
@@ -142,8 +142,7 @@ a,button,summary{transition:opacity .12s}a:active,button:active,summary:active{o
 <section class="band quiet"><details><summary id="quiet">Shows with no news</summary><div id="none"></div></details></section>
 </main>
 <footer class="band"><p id="foot"></p><p id="credit">Episode dates are checked with <a href="https://anilist.co" target="_blank" rel="noopener" style="color:inherit">AniList</a> and <a href="https://www.tvmaze.com" target="_blank" rel="noopener" style="color:inherit">TVmaze</a>. Covers: <a href="https://www.themoviedb.org" target="_blank" rel="noopener" style="color:inherit">TMDB</a>. Streaming in Germany: JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
-<dialog id="card" aria-labelledby="cardh"><button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div id="inner" tabindex="-1" autofocus></div></dialog>
-<dialog id="full" aria-label="Cover"><div id="art"></div><button id="unfull" type="button" aria-label="Close cover"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></dialog>
+<dialog id="card" aria-labelledby="cardh"><button id="shut" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><div id="inner" tabindex="-1" autofocus></div><div id="art"></div></dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -218,34 +217,39 @@ const fill=s=>{
 let pushed=false;
 const open=(id,push)=>{
   const s=ALL.get(id);if(!s)return false;
-  fill(s);if(!card.open)card.showModal();card.scrollTop=0;
+  big(false);cur=id;fill(s);if(!card.open)card.showModal();card.scrollTop=0;
   if(push){history.pushState(null,'','#show-'+id);pushed=true}
   return true;
 };
 const home=()=>history.replaceState(null,'',location.pathname+location.search);
 const shut=()=>{if(pushed)history.back();else{card.close();home()}};
 const follow=()=>{const m=location.hash.match(/^#show-(.+)$/);if(!m||!open(decodeURIComponent(m[1]),false)){pushed=false;if(card.open)card.close()}};
-// The cover in full screen, on phones. It has its own step in the history, so Back returns to the card.
-const full=$('full');let big=0;   // 1 open, 2 closing
-const unfull=()=>{if(big===1){big=2;history.back()}};
-card.addEventListener('click',e=>{
-  const z=e.target.closest('.zoom');if(!z||big)return;
-  $('art').replaceChildren(z.querySelector('img').cloneNode());full.showModal();big=1;history.pushState(null,'',location.href);
+// The cover in full screen, on phones: the same dialog in another shape. A second dialog on top of it froze the page on iPhones.
+let cur='',at=0,off=0;const isBig=()=>card.classList.contains('big');
+const big=on=>{
+  if(on===isBig())return;
+  if(on){at=card.scrollTop;$('art').replaceChildren($('inner').querySelector('.zoom img').cloneNode())}
+  card.classList.toggle('big',on);$('shut').setAttribute('aria-label',on?'Close cover':'Close');
+  if(!on){off=Date.now();$('art').replaceChildren();card.scrollTop=at;$('inner').querySelector('.zoom')?.focus({preventScroll:true})}
+};
+addEventListener('popstate',()=>{
+  if(isBig()&&pushed){big(false);history.pushState(null,'','#show-'+cur);return}   // Back leaves the cover, not the card
+  pushed=false;follow();
 });
-full.addEventListener('click',unfull);
-full.addEventListener('cancel',e=>{e.preventDefault();unfull()});
-full.addEventListener('close',unfull);
-addEventListener('popstate',()=>{if(big){big=0;if(full.open)full.close();return}pushed=false;follow()});
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#show-"]');
   if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();open(decodeURIComponent(a.hash.slice(6)),true);
 });
-$('shut').addEventListener('click',shut);
 document.addEventListener('touchstart',()=>{},{passive:true});   // Safari shows :active only with this
-card.addEventListener('cancel',e=>{e.preventDefault();shut()});
-card.addEventListener('click',e=>{if(e.target===card)shut()});
-card.addEventListener('close',()=>{if(location.hash.startsWith('#show-')){if(pushed)history.back();else home()}});
+card.addEventListener('cancel',e=>{e.preventDefault();isBig()?big(false):shut()});
+card.addEventListener('click',e=>{
+  if(isBig())big(false);
+  else if(Date.now()-off<250)e.preventDefault();   // the second half of a double tap
+  else if(e.target.closest('.zoom'))big(true);
+  else if(e.target===card||e.target.closest('#shut'))shut();
+});
+card.addEventListener('close',()=>{big(false);if(location.hash.startsWith('#show-')){if(pushed)history.back();else home()}});
 // Cleared changes are remembered in this browser only.
 const mark=x=>[x.id,x.on,x.text].join('|');let gone=[],all=[];
 try{const v=JSON.parse(localStorage.getItem('cleared'));if(Array.isArray(v))gone=v}catch{}
