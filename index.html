@@ -53,13 +53,6 @@ h1 img{flex:none;width:1.45em;height:1.45em;aspect-ratio:1;border-radius:0}
 #news summary{color:#fff;font-size:17px;font-weight:900}#news ul{border-top:1px solid #ffffff38}
 #wipe{display:block;width:100%;min-height:44px;margin:4px 0 12px;border:2px solid #ffffff80;border-radius:8px;background:none;color:#fff;font:inherit;font-weight:900;cursor:pointer}#wipe:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 #many{background:var(--sun);color:#190a08;font-size:14px;line-height:1.3;padding:2px 9px;border-radius:99px}
-#week{max-width:640px;margin:0 0 34px;padding:16px 16px 6px;border-radius:8px;background:light-dark(#b32114,#6f130b)}
-#week .top2{display:flex;align-items:baseline;justify-content:space-between;gap:12px}#week h2{margin:0}#week .top2 span{font-weight:700;font-size:15px;white-space:nowrap}
-#days h3{margin:14px 0 2px;padding-top:12px;border-top:1px solid #ffffff38;color:var(--sun);font-size:16px}
-#days ul{list-style:none;margin:0;padding:0}#days>p{margin-top:12px}
-#days a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:8px 0}
-#days img,#days .tile{border-radius:4px}#days .tile{font-size:0;padding:0}
-#days b{display:block;font-weight:900;line-height:1.25}#days a span{display:block;font-size:14px;line-height:1.35;margin-top:2px}
 .dated>*,.wall>*{position:relative;scroll-margin-top:16px}
 .new{position:absolute;left:8px;top:8px;background:var(--sun);color:#190a08;font-weight:900;font-size:13px;line-height:1.3;padding:2px 8px;border-radius:4px}
 .dated{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
@@ -79,7 +72,6 @@ h1 img{flex:none;width:1.45em;height:1.45em;aspect-ratio:1;border-radius:0}
 </div>
 <p id="found" role="status"></p>
 <details id="news" hidden><summary>What’s new<span id="many"></span></summary><ul id="fresh"></ul><button id="wipe" type="button">Clear all</button></details>
-<section id="week" aria-labelledby="weekh" hidden><div class="top2"><h2 id="weekh">This week</h2><span id="span"></span></div><div id="days"></div></section>
 <div class="dated" id="dated"></div>
 </header>
 <style>
@@ -152,7 +144,7 @@ const small=(s,w)=>link(s,`${pic(s)}${badge(s)}${w?`<span class="w">${esc(w)}</s
 const q=$('q'),box=$('none').closest('details');let was=null;
 const search=()=>{
   const v=plain(q.value),words=v.split(' ').filter(Boolean),joined=v.replace(/ /g,''),on=words.length>0;
-  $('clear').hidden=!q.value;$('news').hidden=on||!$('fresh').children.length;$('week').hidden=on||!$('days').children.length;
+  $('clear').hidden=!q.value;$('news').hidden=on||!$('fresh').children.length;
   let n=0;
   for(const id of['dated','out','window','soon','none']){
     let k=0;
@@ -178,19 +170,6 @@ const news=(L,shown)=>{
   const li=x=>`<li><time datetime="${esc(x.on)}">${ago(x.on)}</time>${shown.has(x.id)?`<a href="#show-${esc(x.id)}">${esc(x.title)}</a>`:`<b>${esc(x.title)}</b>`}<br>${esc(x.text)}</li>`;
   $('fresh').innerHTML=recent.map(li).join('');
   $('many').textContent=recent.length;$('many').setAttribute('aria-label',`${recent.length} ${recent.length===1?'change':'changes'}`);
-};
-// The next 7 days, today included, grouped by day. With nothing in them, the next release after that.
-const week=S=>{
-  const L=S.filter(s=>s.status==='dated').flatMap(s=>s.dates.map(x=>({s,x,n:left(x.date)}))).filter(e=>e.n>=0)
-    .sort((a,b)=>a.n-b.n||String(a.x.time||'99').localeCompare(String(b.x.time||'99'))||az(a.s,b.s));
-  if(!L.length){$('days').innerHTML='';return}
-  const now=L.filter(e=>e.n<7),show=now.length?now:L.filter(e=>e.n===L[0].n);
-  const f=(d,o)=>d.toLocaleDateString('en-GB',o),end=new Date(today.getFullYear(),today.getMonth(),today.getDate()+6),dm={day:'numeric',month:'short'};
-  $('span').textContent=`${f(today,today.getMonth()===end.getMonth()?{day:'numeric'}:dm)} – ${f(end,dm)}`;
-  const name=e=>{const d=f(day(e.x.date),{weekday:'long',...dm});return e.n<2?`${count(e.n)}, ${d}`:now.length?d:`${d}, in ${count(e.n)}`};
-  const item=({s,x})=>`<li><a href="#show-${esc(s.id)}" aria-haspopup="dialog">${s.cover?`<img src="covers/${esc(s.cover)}" alt="" width="720" height="1080" decoding="async">`:'<div class="tile"></div>'}<div><b>${esc(s.title)}</b><span>${[x.label,s.where,x.time].filter(Boolean).map(esc).join(' · ')}</span></div></a></li>`;
-  const by=new Map();for(const e of show)by.set(e.x.date,[...(by.get(e.x.date)||[]),e]);
-  $('days').innerHTML=(now.length?'':'<p>Nothing comes out in the next 7 days. Next up:</p>')+[...by.values()].map(g=>`<h3>${name(g[0])}</h3><ul>${g.map(item).join('')}</ul>`).join('');
 };
 // The card of one show. It has its own address (#show-id), so Back closes it and it can be shared.
 const ALL=new Map(),card=$('card');
@@ -252,9 +231,8 @@ Promise.all([get('data.json'),get('news.json').catch(()=>({items:[]}))]).then(([
   }
   dated.sort((a,b)=>a.n.date<b.n.date?-1:a.n.date>b.n.date?1:az(a,b));
   $('dated').innerHTML=dated.map(s=>link(s,`${pic(s)}${badge(s)}<span class="n">${count(left(s.n.date))}</span><p class="d">${long(s.n.date)}${s.n.time?', '+esc(s.n.time):''}</p><h3>${esc(s.title)}</h3><p class="s">${esc(s.n.label)}<br>${esc(s.where)}</p>`)).join('');
-  week(D.shows);
-  const k=dated.length;
-  $('lead').textContent=k?`${k} ${k===1?'release has':'releases have'} a date.`:'No confirmed dates right now.';
+  const f=dated[0];
+  $('lead').textContent=f?`${dated.length} releases have a date. Next up: ${f.title}, ${long(f.n.date)}.`:'No confirmed dates right now.';
   $('out').innerHTML=out.map(s=>small(s)).join('');
   const by=k=>D.shows.filter(s=>s.status===k);
   $('window').innerHTML=by('window').sort((a,b)=>per(a)<per(b)?-1:per(a)>per(b)?1:az(a,b)).map(s=>small(s,s.window)).join('');
