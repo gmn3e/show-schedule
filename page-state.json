@@ -661,5 +661,19 @@
   "next": "No season 2 yet",
   "where": "",
   "dates": {}
+ },
+ "edgerunners": {
+  "status": "none",
+  "window": null,
+  "next": "No season 3 yet",
+  "where": "",
+  "dates": {}
+ },
+ "nightcity": {
+  "status": "window",
+  "window": "2027",
+  "next": "8-episode anthology",
+  "where": "",
+  "dates": {}
  }
 }

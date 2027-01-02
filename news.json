@@ -2,6 +2,20 @@
  "items": [
   {
    "on": "2027-01-02",
+   "id": "edgerunners",
+   "title": "Cyberpunk: Edgerunners",
+   "tag": "Added",
+   "text": "Now on the list: No season 3 yet"
+  },
+  {
+   "on": "2027-01-02",
+   "id": "nightcity",
+   "title": "Cyberpunk: Night City Stories",
+   "tag": "Added",
+   "text": "Now on the list: 8-episode anthology: 2027"
+  },
+  {
+   "on": "2027-01-02",
    "id": "jaadugar",
    "title": "Jaadugar: A Witch in Mongolia",
    "tag": "Added",
