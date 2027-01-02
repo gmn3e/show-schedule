@@ -2,13 +2,6 @@
  "items": [
   {
    "on": "2027-01-02",
-   "id": "bestinjest",
-   "title": "The Best in Jest",
-   "tag": "Added",
-   "text": "Now on the list: New episodes: Mon + Thu"
-  },
-  {
-   "on": "2027-01-02",
    "id": "shogun",
    "title": "Shōgun",
    "tag": "Added",
