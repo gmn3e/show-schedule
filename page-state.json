@@ -703,5 +703,12 @@
   "next": "Season 2",
   "where": "",
   "dates": {}
+ },
+ "bestinjest": {
+  "status": "window",
+  "window": "Mon + Thu",
+  "next": "New episodes",
+  "where": "YouTube",
+  "dates": {}
  }
 }
