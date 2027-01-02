@@ -675,5 +675,26 @@
   "next": "8-episode anthology",
   "where": "",
   "dates": {}
+ },
+ "isolations": {
+  "status": "window",
+  "window": "2027",
+  "next": "Anime series",
+  "where": "",
+  "dates": {}
+ },
+ "mosquito-movie": {
+  "status": "soon",
+  "window": null,
+  "next": "Animated movie",
+  "where": "",
+  "dates": {}
+ },
+ "deathstranding-movie": {
+  "status": "soon",
+  "window": null,
+  "next": "Live-action movie, filming planned for 2027",
+  "where": "",
+  "dates": {}
  }
 }

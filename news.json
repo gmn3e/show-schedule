@@ -2,6 +2,27 @@
  "items": [
   {
    "on": "2027-01-02",
+   "id": "isolations",
+   "title": "Death Stranding Isolations",
+   "tag": "Added",
+   "text": "Now on the list: Anime series: 2027"
+  },
+  {
+   "on": "2027-01-02",
+   "id": "mosquito-movie",
+   "title": "Death Stranding Mosquito",
+   "tag": "Added",
+   "text": "Now on the list: Animated movie"
+  },
+  {
+   "on": "2027-01-02",
+   "id": "deathstranding-movie",
+   "title": "Death Stranding movie",
+   "tag": "Added",
+   "text": "Now on the list: Live-action movie, filming planned for 2027"
+  },
+  {
+   "on": "2027-01-02",
    "id": "edgerunners",
    "title": "Cyberpunk: Edgerunners",
    "tag": "Added",
