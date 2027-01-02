@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "shows": [
   {
    "id": "sekiro",
@@ -982,6 +982,18 @@
    "about": "The live-action movie based on Hideo Kojima's games, made with A24. After a disaster lets the dead cross into our world, the people who are left live in isolation. It tells a new story instead of retelling the games.",
    "tmdb": "movie/1061741",
    "movie": "movie/1061741"
+  },
+  {
+   "id": "shogun",
+   "title": "Shōgun",
+   "cover": null,
+   "status": "window",
+   "next": "Season 2",
+   "source": "https://winteriscoming.net/sh-gun-season-2-release-window-announced-filming-well-underway-fx-historical-epic",
+   "about": "Japan, 1600. Lord Toranaga is outnumbered by rivals who want him dead when a shipwrecked English sailor lands on his coast. With the translator Mariko between them, a deadly game for power begins. Season 2 jumps ten years ahead.",
+   "tmdb": "tv/126308",
+   "window": "2027",
+   "sort": "2027-99"
   }
  ]
 }
