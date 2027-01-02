@@ -696,5 +696,12 @@
   "next": "Live-action movie, filming planned for 2027",
   "where": "",
   "dates": {}
+ },
+ "shogun": {
+  "status": "window",
+  "window": "2027",
+  "next": "Season 2",
+  "where": "",
+  "dates": {}
  }
 }

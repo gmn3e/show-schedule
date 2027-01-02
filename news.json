@@ -2,6 +2,13 @@
  "items": [
   {
    "on": "2027-01-02",
+   "id": "shogun",
+   "title": "Shōgun",
+   "tag": "Added",
+   "text": "Now on the list: Season 2: 2027"
+  },
+  {
+   "on": "2027-01-02",
    "id": "isolations",
    "title": "Death Stranding Isolations",
    "tag": "Added",
