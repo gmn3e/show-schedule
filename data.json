@@ -926,6 +926,26 @@
    "next": "No season 2 yet",
    "source": "https://comicbook.com/anime/news/crunchyrolls-darkest-anime-of-2026-creator-breaks-silence-on-finale/",
    "about": "In the 13th century, Sitara loses her home to the Mongol Empire and is taken captive. With what she has learned as her only weapon, she enters the court and plans her revenge. A historical drama about knowledge and power."
+  },
+  {
+   "id": "edgerunners",
+   "title": "Cyberpunk: Edgerunners",
+   "cover": null,
+   "status": "none",
+   "next": "No season 3 yet",
+   "source": "https://epicstream.com/article/where-to-watch-cyberpunk-edgerunners",
+   "about": "In Night City, people replace their bodies with machines and mercenaries live fast. Each season follows a new group trying to survive there, and each tells its own complete story. Loud, violent and surprisingly emotional, set in the world of the game Cyberpunk 2077."
+  },
+  {
+   "id": "nightcity",
+   "title": "Cyberpunk: Night City Stories",
+   "cover": null,
+   "status": "window",
+   "next": "8-episode anthology",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://www.whats-on-netflix.com/news/cyberpunk-night-city-stories-keanu-reeves-netflix/",
+   "about": "Eight short, separate stories from different corners of Night City, made by seven animation studios with their own styles. Keanu Reeves returns as Johnny Silverhand in one of them. An animated anthology set in the world of Cyberpunk 2077."
   }
  ]
 }
