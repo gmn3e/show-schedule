@@ -947,6 +947,40 @@
    "source": "https://www.whats-on-netflix.com/news/cyberpunk-night-city-stories-keanu-reeves-netflix/",
    "about": "Eight short, separate stories from different corners of Night City, made by seven animation studios with their own styles. Keanu Reeves returns as Johnny Silverhand in one of them. An animated anthology set in the world of Cyberpunk 2077.",
    "tmdb": "tv/345408"
+  },
+  {
+   "id": "isolations",
+   "title": "Death Stranding Isolations",
+   "cover": null,
+   "status": "window",
+   "next": "Anime series",
+   "window": "2027",
+   "sort": "2027-99",
+   "source": "https://dotesports.com/death-stranding/news/death-stranding-isolations-anime-2027",
+   "about": "In a broken, haunted America where people live cut off from each other, a young girl has learned to prefer being alone. Then chance meetings pull her out into the world. A hand-drawn anime with a new story, set in the world of the Death Stranding games.",
+   "tmdb": "tv/305560"
+  },
+  {
+   "id": "mosquito-movie",
+   "title": "Death Stranding Mosquito",
+   "cover": null,
+   "status": "soon",
+   "next": "Animated movie",
+   "source": "https://gameriv.com/hideo-kojima-od-physint-development-update-2027/",
+   "about": "An animated movie set in the world of the Death Stranding games, where the border between the living and the dead has broken down. It tells its own story with new characters, darker and more action-heavy in its first teaser. Little else is known.",
+   "tmdb": "movie/1499992",
+   "movie": "movie/1499992"
+  },
+  {
+   "id": "deathstranding-movie",
+   "title": "Death Stranding movie",
+   "cover": null,
+   "status": "soon",
+   "next": "Live-action movie, filming planned for 2027",
+   "source": "https://en.softonic.com/articles/death-stranding-movie-moves-closer-to-filming-michael-sarnoski-scouts-iceland",
+   "about": "The live-action movie based on Hideo Kojima's games, made with A24. After a disaster lets the dead cross into our world, the people who are left live in isolation. It tells a new story instead of retelling the games.",
+   "tmdb": "movie/1061741",
+   "movie": "movie/1061741"
   }
  ]
 }
