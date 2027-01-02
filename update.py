@@ -229,7 +229,7 @@ def with_tmdb(data, new, today, notes):
     for show in data["shows"]:
         waits = show["status"] == "window" and show.get("window") == "N/A"
         cinema = show["status"] == "dated" and "cinema" in show.get("where", "")
-        if show.get("every") or not (waits or cinema or show["status"] in ("window", "soon", "none")):   # "every": comes out all the time, nothing to look for
+        if not (waits or cinema or show["status"] in ("window", "soon", "none")):
             continue
         before = json.dumps(show)
         try:

@@ -994,19 +994,6 @@
    "tmdb": "tv/126308",
    "window": "2027",
    "sort": "2027-99"
-  },
-  {
-   "id": "bestinjest",
-   "title": "The Best in Jest",
-   "cover": null,
-   "status": "window",
-   "next": "New episodes",
-   "where": "YouTube",
-   "source": "https://www.youtube.com/@thebestinjest/videos",
-   "about": "Professor Lando and Commander Connor compete in silly guessing games: characters, costumes, drawings, even cookies. A relaxed comedy show on YouTube with episodes of about an hour, which you can watch in any order.",
-   "every": "Usually Mondays and Thursdays",
-   "window": "Mon + Thu",
-   "sort": "0000"
   }
  ]
 }

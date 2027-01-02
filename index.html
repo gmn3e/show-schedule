@@ -210,7 +210,6 @@ const plan=s=>{
     const more=L.length===1&&/premiere|part \d|(episode|chapter) [\d.]+$/i.test(last)?`Later ${/chapter/i.test(last)?'chapters':'episodes'} show up here once their dates are known.`:'';
     return `<ul class="plan">${L.map(x=>row(x,next)).join('')}</ul>${more?`<p class="note">${more}</p>`:''}`;
   }
-  if(s.every)return `<ul class="plan"><li><b>${esc(s.next)}</b><span>${esc(s.every)}</span></li></ul><p class="note">That is the usual rhythm, not a fixed schedule, so a day can slip.</p>`;
   if(s.window==='N/A')return `<p>It has been in cinemas, but can’t be streamed yet. There is no streaming date so far.</p>`;
   if(s.status==='window')return `<ul class="plan"><li><b>${esc(s.next)}</b><span>${esc(s.window)}</span></li></ul><p class="note">The exact day isn’t known yet.</p>`;
   if(s.status==='soon')return `<ul class="plan"><li><b>${esc(s.next)}</b><span>No date yet</span></li></ul>`;
