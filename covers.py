@@ -7,7 +7,7 @@ A show can hold "tmdb": "tv/125988" or "movie/123". Without it, only an exact ma
 """
 import io, json, os, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 
-SIZE = (720, 1080)
+SIZE, LARGE = (720, 1080), (1200, 1800)   # covers/ for the overview, large/ for the open card
 ADDRESS = re.compile(r"https://image\.tmdb\.org/t/p/(?:original|w\d+)/([A-Za-z0-9]+\.(?:jpg|jpeg|png))")
 
 def fetch(url, headers=None):
@@ -63,16 +63,51 @@ def poster(ref):
     got.sort(key=lambda p: (-p["vote_average"] * min(p["vote_count"], 5), -p["width"]))
     return "https://image.tmdb.org/t/p/original" + got[0]["file_path"] if got else None
 
-def picture(address):
+def load(address):
     from PIL import Image, ImageOps
     if not ADDRESS.fullmatch(address):
         raise SystemExit("Only addresses like https://image.tmdb.org/t/p/original/name.jpg work.")
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(fetch(address)))).convert("RGB")
     if im.width < 500:
         raise SystemExit(f"That picture is too small ({im.width} x {im.height}).")
+    return im
+
+def shrink(im, size, quality):
+    from PIL import Image, ImageOps
     out = io.BytesIO()   # a new file: nothing of the old one's metadata is kept
-    ImageOps.fit(im, SIZE, Image.LANCZOS).save(out, "JPEG", quality=84, optimize=True, progressive=True)
+    ImageOps.fit(im, size, Image.LANCZOS).save(out, "JPEG", quality=quality, optimize=True, progressive=True)
     return out.getvalue()
+
+def save(im, name, small=True):
+    """Both sizes of a cover. A picture that is hardly larger than the small one gets no large file."""
+    os.makedirs("large", exist_ok=True)
+    if small:
+        with open("covers/" + name, "wb") as f:
+            f.write(shrink(im, SIZE, 84))
+    if im.width >= 900:
+        with open("large/" + name, "wb") as f:
+            f.write(shrink(im, LARGE, 82))
+    elif small and os.path.exists("large/" + name):
+        os.remove("large/" + name)   # it belongs to the cover before this one
+
+def enlarge(show):
+    """The large file for a cover that has none: the same picture on TMDB, found by comparing."""
+    from PIL import Image
+    look = lambda im: list(im.convert("L").resize((24, 36), Image.BOX).getdata())
+    def alike(a, b):
+        ma, mb = sum(a) / len(a), sum(b) / len(b)
+        top = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+        return top / ((sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b)) ** .5 or 1)
+    ref = find(show)
+    if not ref:
+        return None
+    mine, best = look(Image.open("covers/" + show["cover"])), None
+    for p in [p for p in tmdb(ref + "/images")["posters"] if p["width"] >= 1000][:80]:
+        thumb = Image.open(io.BytesIO(fetch("https://image.tmdb.org/t/p/w154" + p["file_path"])))
+        score = alike(mine, look(thumb))
+        if score > .97 and (not best or score > best[0]):
+            best = (score, p["file_path"])
+    return best and "https://image.tmdb.org/t/p/original" + best[1]
 
 def main():
     data = json.load(open("data.json", encoding="utf-8"))
@@ -96,8 +131,7 @@ def main():
             print(f"::warning::{show['title']}: no fitting poster found, please pick one by hand")
             bad += 1
             continue
-        with open(f"covers/{show['id']}.jpg", "wb") as f:
-            f.write(picture(url))
+        save(load(url), show["id"] + ".jpg")
         show["cover"] = show["id"] + ".jpg"
         done += 1
         print(f"::notice::{show['title']}: cover from {url}")
@@ -105,9 +139,15 @@ def main():
         with open("data.json", "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write("\n")
+    for show in [] if want else data["shows"]:
+        if show.get("cover") and not os.path.exists("large/" + show["cover"]) and show["id"] + ".jpg" == show["cover"]:
+            url = enlarge(show)
+            if url:
+                save(load(url), show["cover"], small=False)
+            print(f"::notice::{show['title']}: " + (f"large cover from {url}" if url else "no larger version of its cover found"))
     if not jobs:   # nothing to do: only see that the key and the search still work
         url = poster(find({"id": "silo", "title": "Silo", "tmdb": "tv/125988"}))
-        print(f"::notice::No cover is missing. Test: the key works, a poster of {len(picture(url)) // 1024} KB came from {url}")
+        print(f"::notice::No cover is missing. Test: the key works, a poster of {len(shrink(load(url), SIZE, 84)) // 1024} KB came from {url}")
 
 if __name__ == "__main__":
     main()

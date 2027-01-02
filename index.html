@@ -217,7 +217,7 @@ const fill=s=>{
 let pushed=false;
 const open=(id,push)=>{
   const s=ALL.get(id);if(!s)return false;
-  big(false);cur=id;fill(s);if(!card.open)card.showModal();card.scrollTop=0;
+  big(false);cur=id;fill(s);sharp(s);if(!card.open)card.showModal();card.scrollTop=0;
   if(push){history.pushState(null,'','#show-'+id);pushed=true}
   return true;
 };
@@ -226,6 +226,12 @@ const shut=()=>{if(pushed)history.back();else{card.close();home()}};
 const follow=()=>{const m=location.hash.match(/^#show-(.+)$/);if(!m||!open(decodeURIComponent(m[1]),false)){pushed=false;if(card.open)card.close()}};
 // The cover in full screen, on phones: the same dialog in another shape. A second dialog on top of it froze the page on iPhones.
 let cur='',at=0,off=0;const isBig=()=>card.classList.contains('big');
+// The card shows the small cover at once and swaps in the large one when it is there. Some covers have no large one.
+const sharp=s=>{
+  if(!s.cover)return;
+  const im=new Image();im.src='large/'+s.cover;
+  im.decode().then(()=>{if(cur===s.id)card.querySelectorAll('img').forEach(i=>i.src=im.src)},()=>{});
+};
 const big=on=>{
   if(on===isBig())return;
   if(on){at=card.scrollTop;$('art').replaceChildren($('inner').querySelector('.zoom img').cloneNode())}
