@@ -92,8 +92,8 @@ def save(im, name, small=True):
 
 def enlarge(show):
     """The large file for a cover that has none: the same picture on TMDB, found by comparing."""
-    from PIL import Image
-    look = lambda im: list(im.convert("L").resize((24, 36), Image.BOX).getdata())
+    from PIL import Image, ImageOps
+    look = lambda im: list(ImageOps.fit(im.convert("L"), (144, 216)).resize((48, 72), Image.BOX).getdata())
     def alike(a, b):
         ma, mb = sum(a) / len(a), sum(b) / len(b)
         top = sum((x - ma) * (y - mb) for x, y in zip(a, b))
@@ -105,7 +105,7 @@ def enlarge(show):
     for p in [p for p in tmdb(ref + "/images")["posters"] if p["width"] >= 1000][:80]:
         thumb = Image.open(io.BytesIO(fetch("https://image.tmdb.org/t/p/w154" + p["file_path"])))
         score = alike(mine, look(thumb))
-        if score > .97 and (not best or score > best[0]):
+        if score > .985 and (not best or score > best[0]):
             best = (score, p["file_path"])
     return best and "https://image.tmdb.org/t/p/original" + best[1]
 
